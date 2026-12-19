@@ -1,0 +1,103 @@
+\subsection{An ordinary fourth moment}
+\begin{prop}\label{prop:four}
+For the quantity $X$ just defined we have
+\begin{equation}\label{eq:X}
+ X^4=O(\eps^2)+o(R_*),\qquad
+ \|\phi_k*z\|_4\le C X k^{3/2}\qquad(k\le C_*\Th)
+\end{equation}
+for the kernels above and any fixed $C_*$. For a low kernel,
+$\|\phi_1*z\|_p^p\le C_p X^4$ for every fixed $p\ge4$.
+\end{prop}
+\begin{proof}
+Enlarged annuli satisfy the asserted bound by
+convolution and finite overlaps. Near $\Th$ use the bounded fourth
+moment from \eqref{eq:rawfast}. For low kernels use the multiplier
+theorem on a smooth low projection. For $p>4$ that projection has
+$p$-th moment at most a constant times its fourth moment up to
+$O(D^{-b})$ for every $b$, by \eqref{eq:count-tail}. It remains to
+bound $X$.
+
+Fix $k\le\Th$, write $\phi$ for the kernel of $\LP_k$,
+$Z(y)=\int\phi(x-y)z(\dd x)$ and $G=G_\phi$. In this paragraph
+use ordinary products, allowing all coincidences. Differentiate
+$Z^3$ in the integration by parts for the first factor. Since
+$b(0)=0$, the exact result is
+\begin{align}
+ Y_k^4={}&2\pv\E\eps\sum_i s_i\cdot\int G(x_i-y)Z(y)^3\dd y
+       +3\eps\pv\E\iint G(x-y)\cdot\nabla\phi(x-y)Z(y)^2\nu(\dd x)\dd y
+       \nonumber\\
+ &+2\pv\E\int Z(y)^3\,{\cal N}_k(y)\dd y,\qquad
+ {\cal N}_k(y)=\iint G(x-y)\cdot b(x-t)z(\dd x)z(\dd t).
+ \label{eq:four}
+\end{align}
+There is no issue with the constant mode here since $z(\Lambda)=0$.
+The second term is bounded by $C\eps k^3Y_k^2$ since the absolute
+kernel product is bounded by $C k^3 a_k$ and the smoothed counts
+have bounded second moment. The first term is bounded in absolute
+value, up to $O_b(D^{-b})$, by
+\begin{equation}\label{eq:four-score}
+ C(\sqrt{R_*}+k X^2)\, k^{-1+\delta}\,Y_k^2 .
+\end{equation}
+Split $s_i=r_i+3W_i$. For the $r_i$ term use Cauchy--Schwarz in
+the marked measure. The field
+$G*Z^3$ has frequencies at most $Ck$ so the remaining measure
+$\nu$ can be smoothed at scale $k$ before integrating its square.
+Apply \eqref{eq:count-tail}, the $L^2$ multiplier norm $C/k$, and
+$|Z|\le C k^{\delta/2}$ outside a superpolynomially small event
+(decrease the tolerance exponent in \eqref{eq:count-tail} as needed).
+For the other term, insert a smooth ball projection on $w$, equal
+to one on the Fourier support of $G*Z^3$. Cauchy--Schwarz gives the
+bound $C\|Q_k w\|_2 k^{-1}\|Z^3\|_2$. Apply \eqref{eq:wproj} and
+the same clipping of $Z$.
+All discarded terms are superpolynomially small by H\"older, using
+the bounded high moments and the $L^p$ operator norms of $kG$.
+For every fixed $k$ the factor in \eqref{eq:four-score} can be
+made arbitrarily small as $D\to\infty$, by applying
+Proposition~\ref{prop:conc} to $Z$ instead of the count bound.
+
+We claim that $\|{\cal N}_k\|_4=o(X k^{3/2})$ uniformly. Decompose
+$b$ into its pieces $b_J$ on dyadic scales $J$. For $J\le C k$,
+with a fixed large $C$, the outer $z$ can be cut to frequencies
+$\le C'k$. This smooth cutoff of $z$ is bounded by $C k^\delta$
+up to the familiar tails, and $b_J*z$ has fourth norm at most
+$C J^{-1}X J^{3/2}$. Thus this range costs at most
+\[
+ C k^{-1+\delta} X\sum_{J\le C k} J^{1/2}.
+\]
+At fixed $k$ the bound is $o(X)$ by concentration of the smooth
+cutoff, including the case where $b_1$ is a low multiplier.
+
+For $J>C k$ use oddness to replace $G(x-y)$ by
+$(G(x-y)-G(t-y))/2$. Both copies of $z$ can be projected to
+enlarged $J$-annuli. For $J\le\Th$ bound one by $C J^\delta$,
+the other in $L^4$, and use
+$\|\nabla G\|_1\le C$ and
+$\int\dist(w,0)|b_J(w)|\dd w\le C J^{-2}$.
+By Minkowski's inequality the sum is at most
+$C X\sum_{J>C k}J^{-1/2+\delta}$. Each fixed piece is $o(X)$
+by Proposition~\ref{prop:conc}. Taking $0<\delta<1/4$ yields
+the required little-oh estimate for these two ranges.
+
+For $J>\max(C k,\Th)$ retain the actual measures. The diagonal
+vanishes. By the gradient bound for $G$ and the mean-value formula,
+the absolute difference times $|b_J|$ is bounded by
+\[
+ C_A J^{-2}d_A(J)\, a_J(x-t)
+       \, k^3(1+k\dist(x,y))^{-4}.
+\]
+Here a power of $1+J\dist(x,t)$ can be absorbed by using higher
+Schwartz decay. The last envelope has bounded mass. The fourth
+norm of the resulting averaged pair count, allowing either measure
+to be Lebesgue, is at most $C(1+\eps^2 k^3 J^3)^{3/4}$.
+This is \eqref{eq:joined} with $l=k$.
+The sum in this range is at most
+$C(\Th^{-2}+\eps^{5/4} k^{9/4})=o(\sqrt\eps\, k^{3/2})$.
+
+Finally divide \eqref{eq:four} by $k^6$ and take the supremum. The
+fixed-scale improvement and the large-$k$ decay in
+\eqref{eq:four-score} give
+\[
+ X^4\le C\eps^2+C\eps X^2+o(1)\sqrt{R_*}\,X^2+o(X^4).
+\]
+Young's inequality proves \eqref{eq:X}.
+\end{proof}

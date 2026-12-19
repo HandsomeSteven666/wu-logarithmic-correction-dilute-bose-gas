@@ -1,0 +1,377 @@
+\section{Comparison of interactions and the hard-sphere limit}\label{sec:transfer}
+A dilute expansion for each fixed potential does not by itself control
+a limit of increasing barriers. We adapt the two-mark estimates
+and scattering-function interpolation of Yu and Qian
+\cite{YQ}, Sections 4--9. The local scattering argument in
+Lemma~\ref{lem:count} keeps the constants independent of the potential
+height, allowing comparison before the thermodynamic limit.
+
+\begin{prop}\label{prop:transfer}
+Let $v_0,v_1$ be bounded, nonnegative radial interactions of scattering
+length one and range at most $b_0$, where $b_0\ge2$. Use physical
+units, a Dirichlet cube of side $L$ and density $\lambda=N/L^3$.
+There are $C$ and $\lambda_0>0$ depending only on $b_0$ such that
+for $\lambda\le\lambda_0$ and $L\ge\lambda^{-2}$,
+\[
+ L^{-3}|E_{v_1}(N,L)-E_{v_0}(N,L)|\le C\lambda^3 .
+\]
+\end{prop}
+\begin{proof}
+Write $f_i$ for the scattering function of $v_i$ and consider
+\begin{equation}\label{eq:path}
+ f=(1-t)f_0+t f_1,\qquad
+ V=\frac{(1-t)v_0 f_0+t v_1 f_1}{f},\qquad 0\le t\le1 .
+\end{equation}
+The regular radial solution $r f_i$ is increasing and convex, as
+one sees by starting at zero with positive slope and normalizing the
+exterior slope to one. Thus $0<\inf f_i\le f_i\le1$. The interpolated
+functions have the same exterior and satisfy $(-2\Delta+V)f=0$.
+For each fixed pair of endpoints, $V$ is differentiable in $L^\infty$
+on the path. All energy and local estimates below use constants
+depending only on $b_0$, independent of the individual lower bounds
+on $f_i$.
+
+\subsection*{The box and the two limits}
+Use the cube $Q=(0,L)^3$, $N$ particles, density $\lambda=N/L^3$,
+and write $E_j$ for its $j$-particle Dirichlet energy at the current
+interaction. Uniformly for $1\le j\le N$,
+\begin{equation}\label{eq:chem}
+ 0\le E_j-E_{j-1}\le C(\lambda+L^{-2}).
+\end{equation}
+Dropping one particle proves the first inequality. For the second
+multiply an old ground state by a cutoff of the new position, equal
+to one in the central half cube, vanishing at the walls with gradient
+$O(1/L)$, times the minimum over all old particles of a radial
+function rising linearly from zero to one between $b_0$ and $b_0+1$.
+This excludes all incident interactions. For every old configuration
+the new squared norm integrated over the new coordinate is at least
+$c_0L^3$ for $\lambda$ small. The squared gradients of the multiplier
+in all variables have integral at most $C(L+j)$, by the nearest
+particle rule a.e. The analogue of \eqref{eq:ground} for the old
+state gives \eqref{eq:chem}, including for hard spheres.
+
+For completeness the thermodynamic limit at small $\rho$ exists.
+Take cubes realizing the joint lower limit at density $\rho$.
+Tile larger cubes with copies separated by gaps $b_0+1$ and use
+Dirichlet products. In a fraction $\eta$ of the copies use density
+$2\rho$ up to rounding, which costs at most $C\rho^2$ per volume
+of those copies in the limit by \eqref{eq:chem}. For fixed $\eta>0$
+and sufficiently large original cubes, the resulting density exceeds
+$\rho$ in all sufficiently large target boxes. Monotonicity in
+particle number gives the upper limit at most the lower limit plus
+$C\eta\rho^2$ on sending first the target and then the original
+box sizes to infinity. Let $\eta\downarrow0$.
+
+The same limit holds for periodic conditions. For the upper bound
+put a Dirichlet state in a concentric box with side reduced by
+$2b_0+2$ and extend it by zero. For the reverse bound start with a
+periodic ground state, averaging its translations if necessary so
+that its one-particle density is constant. Put $d=\sqrt L$ and
+localize each coordinate with a partition in squares
+$\eta_{\rm in}^2+\eta_{\rm out}^2=1$ of gradient size $C/d$.
+The inside factor vanishes within $d$ of the faces of the chosen
+fundamental cube, and the outside factor is supported within $2d$
+of them. The total localization cost is at most $C N/d^2$.
+Regard the squared norms of the localized states as probabilities,
+using the same mixture of translates. The expected number of outside
+labels is at most $C N d/L$. Hence with probability $1-o(1)$ at
+least $n_0=\lfloor N(1-\sqrt{d/L})\rfloor$ labels are inside.
+On each such component drop the outside particles and their
+interactions, and use the Dirichlet lower bound $E_{n_0}$ from
+monotonicity. For hard spheres the inside particles retain their
+exclusion constraint. All other components have nonnegative energy.
+Since $n_0/L^3\to\rho$ and the cost per volume tends to zero,
+the periodic lower limit is at least the Dirichlet limit.
+
+These arguments for the two boundary conditions work also for the
+nonnegative singular interactions introduced in Section~\ref{sec:overview}.
+At low density the cutoff trial in \eqref{eq:chem} always gives
+a nonempty finite-energy class. Ground states exist by compactness
+in $L^2$ and lower semicontinuity, using bounded truncations for the
+potential. Testing the variational equation with a bounded Lipschitz
+multiplier times a ground state is legitimate in the finite-energy
+space. Thus \eqref{eq:chem}, the tiling proof and the localization
+remain valid.
+
+For hard spheres one can alternatively close the smooth functions
+supported strictly inside the allowed configuration space in the
+$H^1$ norm. This definition has the same limiting
+energy. Indeed, take a normalized Dirichlet state under the a.e.\
+vanishing convention, dilate all positions by $1+\delta$ and
+place the enlarged cube inside one with an additional unit margin.
+The exclusion distance has increased to $(1+\delta)a$. After zero
+extension, mollify at a radius smaller than both the wall margin
+and $\delta a/3$, and normalize. At fixed $N,L,\delta$ the energies
+approach the original energy times $(1+\delta)^{-2}$ as the
+mollification radius tends to zero. For each growing target cube
+use the same $N$ in the smaller starting cube, choosing
+$\delta\downarrow0$. Its density has the same limit. This gives
+the upper bound also for the periodic closure by leaving a fixed
+additional gap greater than the exclusion distance at the faces.
+The reverse inequality follows from inclusion of form domains.
+
+\subsection*{Two marked positions}
+Write $V$ for the current finite potential, $\psi$ for its real
+normalized ground state and $f$ for its scattering function. We may
+assume $L\ge\lambda^{-2}$. Define unscaled factorial densities
+$p_j^{\,o}=(N)_j\int|\psi|^2$ with the unmarked coordinates integrated
+out. Uniformly for fixed $j$,
+\begin{align}
+ p_j^{\,o}&\le C_j\lambda^j,\label{eq:unscaled}\\
+ (N)_j\int \zeta^2\sum_{i=1}^j|\nabla_i\psi|^2
+ &\le C_j\int(\lambda\zeta^2+|\nabla\zeta|^2)p_j^{\,o}
+ \label{eq:unscaledgrad}
+\end{align}
+for a smooth cutoff $\zeta$ of the marked positions. Indeed repeat
+the proof of Lemma~\ref{lem:count} at length
+$\lambda^{-1/2}$, using \eqref{eq:chem} in place of the
+grand-canonical bound on the spectator energy. In scaled units
+this loses at most a fixed constant times the number removed.
+Cubes at walls use zero extension and the supremum over translates
+of the cutoff count moment. The heat subsolution through the walls
+follows by testing the equation with the ground state times the
+marked multiplier, which has zero trace. The same test with
+$\zeta^2$ and the spectator bound proves \eqref{eq:unscaledgrad}.
+The constants
+are uniform by \eqref{eq:scatterform} and \eqref{eq:chem}.
+
+Use center $z=(x_1+x_2)/2$, relative position $y=x_1-x_2$, and
+spectators $X$. In $\cH=L^2(\R^3_z\times Q^{N-2}_X)$ set
+\begin{align*}
+ u(y)&=\big((N)_2/L^3\big)^{1/2}\psi(z+y/2,z-y/2,X),\\
+ A&=-\tfrac12\Delta_z+H_{N-2}-E_{N-2}\ge0,\qquad
+ h=-2\Delta_y+V(y),\qquad \mu=E_N-E_{N-2}.
+\end{align*}
+In the original domain $(h+A+J-\mu)u=0$, where $J$ denotes
+interactions of either mark with spectators. We have
+$\|u(y)\|\le C\lambda$ and $\mu\le C\lambda$. We claim that on
+$|y|\le b_0$ there exists $c_*\in\cH$, independent of $y$, satisfying
+\begin{align}
+ \|c_*\|&\le C\lambda,\quad \|A^{1/2}c_*\|^2\le C\lambda^3,\quad
+ \int_{|y|\le b_0}\|A^{1/2}u(y)\|^2\dd y\le C\lambda^3,\label{eq:ann1}\\
+ \left(\int_{\mathbb S^2}\|u(r\omega)-f(r)c_*\|^2\dd\omega\right)^{1/2}
+ &\le C\lambda^{3/2} f(r) . \label{eq:ann2}
+\end{align}
+The vector $c_*$ is supported away from the marked walls and from
+$J$ for all $|y|\le b_0$.
+
+\paragraph{Annular bound.}
+Introduce $\chi$ as the product of smooth cutoffs on both marked
+wall distances and on distances in $J$, zero within one unit of a
+wall or at distances $\le b_0$ for interactions, and one after one
+further unit. With zero extension, $w=\chi u$ satisfies on the full
+relative space
+\[
+ (h+A-\mu)w=G,\qquad
+ G=-\sum_i\big((\Delta_i\chi)u+2\nabla_i\chi\cdot\nabla_i u\big)
+\]
+in original-coordinate derivatives. There are no boundary sources.
+On unit relative cubes $C_l$ centered at $l\in\Z^3$ one has
+\begin{align}
+ \int_{C_l}\|G(y)\|^2\dd y&\le C\lambda^3,\nonumber\\
+ \int_{C_l\times C_{l'}}\int |G(y;z,X)G(y';z,X)|
+       \dd z\dd X\dd y\dd y'
+ &\le C\bigl(\lambda^4+\lambda^3
+    \one_{\min(|l-l'|,|l+l'|)\le C_0}\bigr).
+ \label{eq:source}
+\end{align}
+For details, let $m_l$ count spectators in the union of fixed enlarged
+balls about $z\pm l/2$. On $C_l$ the source vanishes unless $m_l>0$
+or one of the centers is in a fixed wall slab. Its square is bounded
+by $C(1+m_l)^4$ times the sum of $|u|^2$ and squared derivatives of
+the marks and of spectators in those balls. Expand the powers of the
+count and group equal labels. Each additional distinct spectator in
+a ball supplies a factor $\lambda$ by \eqref{eq:unscaled} and
+\eqref{eq:unscaledgrad}, using smooth cutoffs on slightly enlarged
+sets for the gradient terms. The volume for $z$ is $O(L^3)$ and a
+wall constraint reduces it by a factor $O(1/L)$. This gives the
+first bound. For separated pairs of cubes as specified in the
+second, the two unions of balls are disjoint even after enlargement.
+Requiring both source supports in each squared integral forces
+two different spectators or a wall slab. Cauchy--Schwarz gives
+\eqref{eq:source}. Consequently for $\tau\ge1$ and any scalar
+kernel bounded by $C\tau^{-3/2}e^{-c_0|y|^2/\tau}$,
+\begin{equation}\label{eq:Gsource}
+ \left\|\int K(y)G(y)\dd y\right\|
+ \le C(\lambda^{3/2}\tau^{-3/4}+\lambda^2).
+\end{equation}
+Indeed the cube suprema have bounded sum and maximum
+$O(\tau^{-3/2})$, and each cube has boundedly many exceptional partners.
+
+On $\cB=\{b_0+2<|y|<b_0+3\}$, let $P_\perp$ remove the angular
+average. The kernel of $e^{-\tau h}$ is bounded by the free Gaussian,
+and for $\tau\ge1$ its angular remainder with first variable in
+$\cB$ is bounded by
+$C\tau^{-1/2}\tau^{-3/2}e^{-c_0|y'|^2/\tau}$.
+In fact in spherical harmonics of degree $j$, multiplication by
+the radius gives the half-line Dirichlet heat operator with killing
+$2j(j+1)/r^2+V$. Each radial kernel is nonnegative and dominated
+by its free counterpart by the product formula, with truncation of
+the centrifugal term. Use the addition formula and
+$|P_j(\cos\theta)|\le1$ for the Legendre polynomials. The sum for
+$j\ge1$ is bounded by the free remainder at aligned directions,
+\[
+ (8\pi\tau)^{-3/2}e^{-(r^2+r'^2)/(8\tau)}
+    \left(e^\xi-\frac{\sinh\xi}{\xi}\right),\qquad
+ \xi=rr'/(4\tau),
+\]
+which gives the claimed estimate.
+
+Duhamel's formula up to time $T_0=\lambda^{-1}$ gives
+\[
+ w=e^{\mu T_0}e^{-T_0 A}e^{-T_0 h}w+
+       \int_0^{T_0}e^{\mu\tau}e^{-\tau A}e^{-\tau h}G\dd\tau .
+\]
+Both $A^{1/2}$ and $P_\perp$ give a bound $C\lambda/\sqrt{T_0}$
+for the first term on $\cB$. For the second term from time one on,
+use \eqref{eq:Gsource} before applying the spectator contraction,
+and the additional factor $\tau^{-1/2}$ from the angular estimate
+or the $A^{1/2}$ semigroup norm. This costs at most
+\[
+ C\int_1^{T_0}\tau^{-1/2}
+   (\lambda^{3/2}\tau^{-3/4}+\lambda^2)\dd\tau\le C\lambda^{3/2}.
+\]
+For earlier times use the local $L^2$ bound in \eqref{eq:source}
+on nearby cubes and the Gaussian bound on the others, with the
+integrable factor $\tau^{-1/2}$. We obtain
+\[
+ \|A^{1/2}w\|_{L^2(\cB;\cH)}+\|P_\perp w\|_{L^2(\cB;\cH)}
+       \le C\lambda^{3/2}.
+\]
+
+\paragraph{Continuation inside the sphere.}
+Take a cutoff $\theta(z,X)$ independent of $y$, equal to a product
+of cosines of smooth angles. It vanishes if $z$ is outside $Q$,
+within $3b_0+10$ of a wall, or within this distance of a spectator,
+and is one after one additional unit of clearance. Thus
+$\theta\chi=\theta$ and $J\theta=0$ for $|y|\le b_0+3$.
+The squared norm of $(1-\theta)u(y)$ is $O(\lambda^3)$ there by
+\eqref{eq:unscaled} and the slab bound. Completing the cosines
+by sines in a product partition and dropping the other nonnegative
+$A$-forms gives
+\[
+ \|A^{1/2}\theta w\|_{L^2(\cB;\cH)}^2
+   \le\|A^{1/2}w\|_{L^2(\cB;\cH)}^2+C\lambda^3 .
+\]
+The gradient cost has the same count and wall constraints. Choose
+a radius $s_0$ in the annulus by averaging the two squared estimates.
+Take $c_*$ to be the angular average of $\theta w(s_0\omega)$
+divided by $f(s_0)=1-1/s_0$. This gives the first two bounds of
+\eqref{eq:ann1} and \eqref{eq:ann2} at $s_0$.
+
+For $b=u-fc_*$ in the ball of radius $s_0$,
+\[
+ (h+A+J-\mu)b=f(\mu-A)c_* .
+\]
+Put $m(r)=\|r b(r\omega)\|_{L^2_\omega\cH}$, $l(r)=r f(r)$.
+On the open set $m>0$ the norm inequality gives
+\[
+ -2m''+(V-\mu)m\le C\lambda^3 l^2/m+C\lambda^2 l .
+\]
+Indeed test the radial vector equation by a scalar nonnegative test
+times $r b/m$. The radial derivative of the unit vector contributes
+a nonnegative square, as do the angular term and $J$. Absorb the
+pairing with $A c_*$ using Cauchy--Schwarz and the positive $A$
+term. This argument uses form duality only, and the zero extensions
+through the marked walls are valid because $b$ has zero trace there.
+The radial vector has zero trace at the origin, by the radial
+$H^1$ transformation or Hardy's inequality.
+The function $M(r)=C_1\lambda^{3/2}l(r)(s_0^2+5-r^2)$ satisfies
+\[
+ -2M''+(V-\mu)M
+ = C_1\lambda^{3/2}\big(8rl'+4l-\mu l(s_0^2+5-r^2)\big)
+ \ge 3C_1\lambda^{3/2}l.
+\]
+For $C_1$ large this dominates the right side wherever $m>M$.
+The boundary values are ordered. Test with $(m-M)_+$ on that
+open set, using positivity of $-2\partial_r^2-\mu$ with Dirichlet
+endpoints for small $\lambda$. This gives \eqref{eq:ann2} throughout,
+including the radial traces. Finally test the equation for $b$
+with $\eta^2 b$, where the radial cutoff is one up to $b_0$ and
+zero by $b_0+1$. The cutoff cost is $O(\lambda^3)$ by
+\eqref{eq:ann2}, the $A c_*$ contribution is absorbed by half the
+positive form at cost $O(\lambda^3)$, and the terms containing
+$\mu$ are $O(\lambda^{7/2}+\lambda^4)$. Adding back $fc_*$
+proves the last part of \eqref{eq:ann1}.
+
+\subsection*{Differentiation at fixed scattering length}
+Denote the path derivative by a dot. The scattering equation gives
+\begin{equation}\label{eq:dotf}
+ h\dot f=-\dot V f,\qquad \int \dot V f^2=0 .
+\end{equation}
+The second equality follows by integration by parts because
+$\dot f$ is zero in the common exterior. The key uniform estimates are
+\begin{equation}\label{eq:pathcost}
+ \|\dot f\|_{L^2(\R^3)}\le C(b_0),\qquad
+ \int |\dot V| f^2
+ =\int |v_1-v_0|f_0 f_1\le16\pi .
+\end{equation}
+The first uses $0\le f_i\le1$ and common exterior. For the
+second, differentiate \eqref{eq:path} and use
+$\int v_i f_i=8\pi$ for both endpoints.
+
+At finite $N,L$ the positive ground state is simple, and bounded
+perturbation theory gives the derivative of the energy divided by
+volume as $\frac12\int\dot V(y)\|u(y)\|^2\dd y$. Only this
+differentiation for fixed endpoints uses boundedness of the potentials.
+
+In the expansion $u=fc_*+b$ the pure $c_*$ term cancels by
+\eqref{eq:dotf}. The quadratic remainder costs
+$C\lambda^3\int |\dot V| f^2$ by \eqref{eq:ann2}. In the mixed
+term use the equation for $u$ with test $\dot f c_*$, admissible
+because of the support of $c_*$. It gives
+\[
+ \int\dot V f\langle c_*,b\rangle
+   =\int\dot V f\langle c_*,u\rangle
+   =\int\dot f\left(\langle A^{1/2}c_*, A^{1/2}u\rangle
+                        -\mu\langle c_*,u\rangle\right).
+\]
+By \eqref{eq:ann1} this costs $C\lambda^3\|\dot f\|_2$.
+Consequently \eqref{eq:pathcost} bounds the derivative of the
+energy density by $C(b_0)\lambda^3$ in absolute value. Integrating
+in $t$ proves Proposition~\ref{prop:transfer}.
+\end{proof}
+
+\subsection*{Truncation and conclusion}
+Fix a nonnegative smooth radial bump $v_{\rm ref}$ with scattering
+length one, obtained by dilation. Write
+$v_{\rm ref}^{(a)}(x)=a^{-2} v_{\rm ref}(x/a)$.
+For an interaction $v$ in the theorem, set $v_m=\min(v,m)$ and
+$a_m=a(v_m)\uparrow a$. In the hard-sphere case $v_m=m\one_{r<a}$
+and the radial scattering equation gives
+\[
+ a_m=a-\frac{\tanh(a\sqrt{m/2})}{\sqrt{m/2}}\ \longrightarrow\ a .
+\]
+Indeed the inner solution for $r f_m$ is a multiple of
+$\sinh(r\sqrt{m/2})$, matched with slope one at $a$.
+
+For all large $m$ we have $a/2\le a_m\le a$. Use
+Proposition~\ref{prop:transfer} in length units $a_m$. The ranges
+in these units have a common bound depending only on the original
+range divided by $a$ and the fixed reference. The new density and
+side are $\lambda a_m^3$ and $L/a_m$. The energy per volume changes
+by the factor $a_m^{-5}$ on returning to physical units. Thus, for
+$\lambda a^3$ small enough and $L$ sufficiently large at this density,
+\[
+ L^{-3}|E_{v_m}(N,L)-E_{v_{\rm ref}^{(a_m)}}(N,L)|
+ \le C a_m^4\lambda^3 .
+\]
+The size condition is uniform in $m$ since it suffices to take
+$L\ge 32 a^{-5}\lambda^{-2}$.
+
+First send $m$ to infinity at fixed $N,L$. The reference potential
+converges in $L^\infty$. For $v_m$ the energies increase and
+are bounded above by the energy for $v$. From the ground states
+take a subsequence convergent in $L^2$ by the kinetic bound.
+For each fixed truncation the limit state has energy at that
+truncation bounded by the limiting energies, by weak lower
+semicontinuity of the kinetic form. Increasing the fixed truncation
+proves the opposite inequality for $v$. For a hard core this limit
+is precisely the vanishing condition of Section~\ref{sec:overview}.
+Now take the thermodynamic limit to obtain
+\[
+ |e_v(\rho)-a^{-5}e_{v_{\rm ref}}(\rho a^3)|\le C a^4\rho^3 .
+\]
+Since $a^4\rho^3=a\rho^2\gamma$, this comparison together with
+\eqref{eq:grand} and the upper bound of \cite{BOSS} for the fixed
+smooth reference completes the proposed proof of Theorem~\ref{thm:wu}.

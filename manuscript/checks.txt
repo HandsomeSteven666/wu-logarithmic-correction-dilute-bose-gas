@@ -1,0 +1,61 @@
+
+--- check_powers.py ---
+depth  states   score       terminal     mean       all-low stop
+  0      65    768/128      -            -            -            
+  1     125    768/128      -            -            768/128      
+  2     210    768/128      -            768/128      768/128      
+  3     330    -            768/128      768/128      768/128      
+All checked vertex costs are at least six, including summation reserves.
+
+--- check_paths.py ---
+depth 0    65 path prefixes
+    score fast     minimum cost 896/128
+    score mixed    minimum cost 768/128
+    score slow     minimum cost 768/128
+depth 1    1909 path prefixes
+    low            minimum cost 768/128
+    score fast     minimum cost 1006/128
+    score mixed    minimum cost 768/128
+    score slow     minimum cost 768/128
+depth 2    60486 path prefixes
+    empty          minimum cost 768/128
+    low            minimum cost 768/128
+    score fast     minimum cost 996/128
+    score mixed    minimum cost 768/128
+    score slow     minimum cost 768/128
+depth 3    2011771 path prefixes
+    empty          minimum cost 768/128
+    end h=0        minimum cost 768/128
+    end h=2        minimum cost 802/128
+    end h=3        minimum cost 874/128
+    end h=4        minimum cost 768/128
+    end h=5        minimum cost 1024/128
+    end h=6        minimum cost 1152/128
+    end h=7        minimum cost 1280/128
+    end h=8        minimum cost 1536/128
+    low            minimum cost 768/128
+Every enumerated path satisfies the required inequality.
+Appendix B invariant and dichotomy passed at 2105686 stops, including 39 with raw cost six.
+
+--- check_identities.py ---
+OK    factorial zero mode for q=(0, 0)
+OK    factorial zero mode for q=(1, 0)
+OK    factorial zero mode for q=(0, 1)
+OK    factorial zero mode for q=(1, 1)
+OK    two-particle energy square
+OK    splitting the old-label term
+OK    three-particle integration by parts
+OK    square with zero, one or two shared labels
+OK    three equal gradient integrals
+OK    scalar reduction of the mixed contraction
+OK    ordinary fourth moment integration by parts
+All checks passed. Wave function has 181 Fourier modes.
+
+--- check_coefficient.py ---
+nodes       A_0                D_0                W
+   12       3.369292172530    14.844118622694    19.653915180645
+   24       3.369292173505    14.844118621539    19.653915177740
+   48       3.369292173505    14.844118621539    19.653915177740
+   96       3.369292173505    14.844118621539    19.653915177740
+formula     3.369292173505    14.844118621539    19.653915177740
+Maximum absolute discrepancy in the last row: 1.07e-14

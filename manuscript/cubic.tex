@@ -1,0 +1,222 @@
+\section{The three-particle square}\label{sec:cubic}
+Recall the notation $F,G$ and $W_i$ in Section~\ref{sec:triple}.
+By the frequency support of $1-\theta$ and Proposition~\ref{prop:ledger},
+\begin{equation}\label{eq:free}
+ C_3[T]=\sum_{i=1}^3 C_3[-\Delta_i F]+\err
+\end{equation}
+where only bounded scales occur in the error.
+
+
+\subsection{Integration by parts with three marks}
+Define
+\[
+ {\cal J}=\int_{\Lambda^2}G(x,y,0)\cdot b(x-y)
+                      (u(x)+u(y))\dd x\dd y .
+\]
+Use $\wh u(0)=0$ on the torus. Only a product with $\wh u$ at
+nonzero frequencies is needed. We claim
+\begin{equation}\label{eq:C3final}
+ C_3[T]=6\pv\E\eps\sum_i s_i\cdot W_i
+                      +24\eps^2\alpha^3 {\cal J}+\err.
+\end{equation}
+Indeed \eqref{eq:ibp} and \eqref{eq:free} give the score shown
+and, up to $\err$, the three further terms
+\begin{align}
+ &6\alpha C_3\left[\int G(x,y,t)\cdot b(x-w)\dd x\right],
+   \qquad 6 C_4[G(x,y,t)\cdot b(x-w)],\nonumber\\
+ &12\eps\left\langle G(x,y,t)\cdot b(x-y)\nu_x\nu_y z_t\right\rangle_{!}.
+ \label{eq:threeout}
+\end{align}
+For the first term use $A|\wh b(p)|\le C$ on the first leg and
+the first sum of \eqref{eq:three-sums}. At low frequency use the
+order-one vanishing of $p\cdot\wh b(p)$.
+For the second, insertion at $S\lesssim K$ costs $C A K^{-4}/S$.
+For $S>1$ this follows by the product $L^1$ bound. At $S=1$
+keep $\wh b_1$ on the new leg. More explicitly, writing $m_A$ for
+the smooth normalized first-leg multiplier just obtained and $q'$
+for the new frequency, separate
+$m_A(p+q')\wh b_1(-q')$ as in Section~\ref{sec:step}.
+After removal of a translation the smooth factor has uniformly
+bounded scaled derivatives in the two variables at scales $A,1$.
+Its Fourier series on the enlarged product of balls therefore has
+bounded absolute coefficient sum even if $A=1$. This avoids requiring
+a uniform $L^1$ bound on $b_1$.
+For $S\gg K$ the symmetric difference between $x$ and $w$ costs
+$C K^{-2}/S^2$ and gives $(S,S,J,H)$. We explain the summation
+in the first range to include the case $A\ll K$. Before multiplying
+by $b_S$, the cost is $A K^{-4}$ and $J,H$ are unchanged. If
+$S\ll A$ the two new scales are $A,S$. If $A\ll S\lesssim K$
+the two are $S,S$ and $\sum_{A\lesssim S} A\le C S$.
+If $A\asymp S$ the two are $S$ and some scale $\le C S$.
+The unchanged and new scales in each case specify $K$ up to
+constants, since at least one unchanged scale is comparable to $K$.
+For given output the total weight is bounded by
+$C K_{\rm out}^{-2}L_{\rm out}^{-1}M_{\rm out}^{-1}$, using the
+third and fourth largest entries of the output. Indeed the
+product of all four output scales is bounded by $C K^3 S$ if
+$S\ll A$ and by $C K^2 S^2$ in the other two cases. In the
+second range, $S\gg K$, differentiating the first leg in the
+symmetric difference gives cost $C K^{-4} A^2/S^2$.
+Sum $(A/K)^2$ when $A$ is the smaller input and use that one
+of $J,H$ determines $K$. Thus Proposition~\ref{prop:ledger}
+bounds the second term by $\err$.
+
+In the last term of \eqref{eq:threeout} expand $\nu_x,\nu_y$ into
+$z$ and the background. The term with no other centered factor
+vanishes. For the three-centered term use Lemma~\ref{lem:epsc3}.
+Here are the kernel details, which also apply to the two-centered
+terms. At field scale $S$, suppressing the factor $\eps$, the
+relative $L^1$ cost is at most
+\begin{equation}\label{eq:oldG}
+ C K^{-3}\frac A K
+       \min\left(S^2,\frac{\min(A,J)^3}{S}\right).
+\end{equation}
+This follows by integrating the packet factors in \eqref{eq:Gcoef},
+placing the smaller-scale one of the two in $L^\infty$ for the
+second bound. For $S=1$ use the first bound.
+For $S\gg K$ symmetrize the pair as in \eqref{eq:oldcost}, gaining
+$K/S$ in the three-centered term. In the two-centered terms one
+leg is integrated out so that $S\gg K$ cannot occur.
+For $S\lesssim K$ the sum over $S$ costs at most
+$C K^{-3}\min(A,J)^2$. At a fixed $K$ and held scale $H$,
+summing over $A,J$ now costs $C/K$ since at least one of the
+two is comparable to $K$. Projecting the other two variables
+to specified output scales costs only a constant in relative
+$L^1$. For a fixed output of maximum $K'$ we have $K\gtrsim K'$
+in this case and the held scale $H$ is specified by that output.
+Summing costs $C/K'$. For $S\gg K$, $K'\asymp S$, and the gain
+$K/S$ makes the sum over $K\lesssim S$ geometric at the same cost.
+These estimates retain rapid decay above $D$.
+
+It follows that the three-centered term is $\err$.
+Each of the two remaining terms tests a pair with the hypotheses
+of Lemma~\ref{lem:pair}. For instance integrating out $y$ gives
+the pair test $\int G(x,y,t)\cdot b(x-y)\dd y$ in $x-t$.
+It is even by simultaneous inversion of the positions. Applying
+\eqref{eq:pairreplacement} to both terms yields
+$12\eps\alpha\cdot2\eps\alpha^2{\cal J}$, proving
+\eqref{eq:C3final}.
+
+\subsection{The cost of the square}
+Define
+\[
+ {\cal A}=\int_{\Lambda^2}F(x,y,0)T(x,y,0)\dd x\dd y .
+\]
+We will use
+\begin{equation}\label{eq:W}
+ \pv\E\eps\sum_i |W_i|^2
+        =\tfrac23\eps^2\alpha^3{\cal A}+\err.
+\end{equation}
+The product of two factorial pairs, with the marked label excluded,
+has zero, one, or two identifications between the pairs. Put
+$G'=G(x,y',t')$ and use factorial integration throughout. The three
+expressions are respectively
+\begin{align}
+ &\bri{G\cdot G'\nu_x z_y z_t z_{y'}z_{t'}}_{!},\nonumber\\
+ &4\eps\bri{G(x,y,t)\cdot G(x,y,t')\nu_x\nu_y z_t z_{t'}}_{!},
+ \label{eq:WW}\\
+ &2\eps^2\bri{|G(x,y,t)|^2\nu_x\nu_y\nu_t}_{!}.\nonumber
+\end{align}
+An identification requires two particle factors and each such label
+is then uncentered. The factors four and two use symmetry in $y,t$.
+
+For the first line take maxima $K\ge J$ in the two copies of $G$.
+The product has relative $L^1$ cost $C K^{-3}J^{-3}$ by integrating
+the two groups with $x$ fixed. The two individual scales at the
+shared position may be summed since each has the extra ratio in
+\eqref{eq:Gcoef}. The other four scales are given by the surviving
+legs. Project $x$ to its output frequency if centered, or integrate
+it out. At least one unshared leg in each copy still has frequency
+comparable to that copy's maximum. Thus the largest output is
+comparable to $K$, and the fourth largest is at most $C J$.
+For four outputs the third largest is at most $C J$ as well.
+The second and third sums of Proposition~\ref{prop:ledger} bound
+the first line by $\err$.
+
+For one identification the relative $L^1$ cost, including the
+prefactor, is at most
+$C\eps K^{-3}J^{-3}J^3=C\eps K^{-3}$.
+In fact one integrates the larger-scale kernel in relative positions
+and uses the other kernel, integrated only in its unshared leg,
+in supremum norm in its two remaining positions. That supremum is
+at most $C J^{-3}J^3$ by the product representation. After projecting
+the surviving legs and expanding the two measures, the weight at
+a specified output maximum $P'$ is bounded by
+\[
+ C_A\eps (P')^{-3}(1+\log(2P'))^{b_0}d_A(P')
+\]
+for some fixed $b_0$ by summing over $K\gtrsim P'$ and the finitely
+many input scale indices $\lesssim K$. For two legs the proof of
+Lemma~\ref{lem:pair} gives $\err$ with this extra summable
+decay. For three legs use Lemma~\ref{lem:epsc3}. For four legs up
+to $P'\le D^{1/2}$ use $\eps P'(1+\log(2P'))^{b_0}\le C$ and
+Proposition~\ref{prop:ledger}. For $P'>D^{1/2}$ the bounded factorial
+densities suffice, since the total absolute kernel mass there is
+$O(\eps D^{-3/2}(1+\log D)^{b_0+4})$. This proves the required
+bound for the second line.
+
+For the last line, $\int_{\Lambda^2}|G(x,y,0)|^2\dd x\dd y\le C\log D$.
+Indeed a piece with maximum $K$ and minimum $L$ has $L^2$ norm at
+most $C_A (L/K)^{3/2}d_A(K)$ by Parseval, using a frequency
+volume $O(K^3L^3)$. Sum in $L$ and use bounded overlap in $K$.
+For any
+pair distance $d$ we also have
+\begin{equation}\label{eq:Gcontact}
+ \int_{\Lambda^2} h_\eps(d)\, |G(x,y,0)|^2\dd x\dd y\le C .
+\end{equation}
+For a piece with maximum $K$ and minimum $L$, use this pair
+difference as one relative coordinate and fix the other. Its
+Fourier support in the chosen coordinate is contained in a ball
+of radius $C K$. On the ball $d<1/K$ use the bound for the squared
+supremum by $C K^3$ times the squared $L^2$ norm in that coordinate,
+and $\int_{d<1/K}h_\eps(d)\le C\eps/K^2$. Outside use
+$h_\eps(d)\le\eps K$. Thus multiplication by $h_\eps^{1/2}$ gives
+the extra factor $C\min(1,\sqrt{\eps K})$ in the norm bound, and
+we can sum these norms directly in $K,L$. This proves
+\eqref{eq:Gcontact}. By \eqref{eq:sep} the cost of replacing
+$p_3$ by $\alpha^3$, including the prefactor, is at most
+$C\eps^2(1+X^{1/4}\log D)$, an error in $\err$.
+Finally symmetry gives
+\[
+ 3\int_{\Lambda^2}|G(x,y,0)|^2\dd x\dd y
+  =\int_{\Lambda^2} F\,\theta(P_3)T={\cal A}+O(1)
+\]
+where $\theta(P_3)$ acts in Fourier space. This proves \eqref{eq:W}.
+
+Combining \eqref{eq:energy}, \eqref{eq:Pdrop}, \eqref{eq:C3final}
+and \eqref{eq:W} gives
+\begin{align}
+ \eps\cV^{-1}\cE
+ &=\tfrac12\alpha^2\int P-g\alpha
+     +\pv\E\eps\sum_i|s_i-3W_i|^2
+       -\eps^2\alpha^3(6{\cal A}+24{\cal J})+\err.
+ \label{eq:completed}
+\end{align}
+\paragraph{Absorbing the error.}
+We justify the error convention without any a priori smallness
+assumption on $R_*$. Since $|\cA|\le C(1+\log D)$ by
+\eqref{eq:Gcoef} and the same frequency volumes,
+\eqref{eq:W} gives for every fixed $\eta>0$
+\[
+ R\le2R_*+18\pv\E\eps\sum_i |W_i|^2
+   \le 2R_*+C\eps^2\log D+C_\eta\eps^2+\eta\cR^2 .
+\]
+By \eqref{eq:budget} and boundedness of $X$ we have
+$\cR^2\le C(\eps^2+R_*+R)$. Fixing $\eta$ small enough and absorbing
+the last multiple of $R$ shows $R\le C(R_*+\eps^2\log D)$.
+Returning to \eqref{eq:budget} now yields
+\[
+ \cR^2\le C(\eps^2+R_*+\eps^2X^{2\beta}\log D)
+        \le C'(\eps^2+R_*) .
+\]
+For the last step use $\eps^2 X^{2\beta}\log D\le
+\eps^\beta(\log D) X^4$ and \eqref{eq:X}.
+Thus the error in \eqref{eq:completed} is, in absolute value,
+at most $R_*/2+C\eps^2$ on choosing its tolerance sufficiently
+small. The positive square in that identity is exactly $R_*$.
+Dropping its remaining half gives the lower bound
+\begin{equation}\label{eq:finishsquare}
+ \eps\cV^{-1}\cE
+ \ge \tfrac12\alpha^2\int P-g\alpha
+       -\eps^2\alpha^3(6\cA+24{\cal J})-C\eps^2 .
+\end{equation}

@@ -1,0 +1,139 @@
+\subsection{A low-frequency estimate for the three-particle field}
+Define
+\[
+ w=\eps\sum_i W_i\delta_{x_i},\qquad r_i=s_i-3W_i,\qquad
+ R_*=\pv\E\eps\sum_i|r_i|^2.
+\]
+The field $w$ includes the measure at the marked position. A bound
+for its low-frequency projection will let us use $R_*$ in the fourth
+moment bound. Using $R$ there could lose a logarithm in the final
+remainder. Put
+\[
+ Y_k=\|\LP_k z\|_4,\qquad
+ X=\max\big(\sqrt\eps,\sup_{k\le\Th}k^{-3/2}Y_k\big).
+\]
+In particular $X=o(1)$, since $Y_k$ stays bounded by
+\eqref{eq:rawfast} and tends to zero at each fixed $k$ by
+Proposition~\ref{prop:conc} and uniform integrability. For any smooth ball
+projection $Q_B$ at frequency $1\le B\le C_*\Th$,
+\begin{equation}\label{eq:ball}
+ \|Q_B z\|_4\le C X B^{3/2}.
+\end{equation}
+Indeed sum the dyadic bounds up to $C B$ by convolution. The
+bounded number of extra pieces comparable to $\Th$ satisfy this
+bound by \eqref{eq:rawfast} since $X\ge\sqrt\eps$.
+We can use crude polynomial bounds for $R_*$ in discarding
+superpolynomially small tails. Indeed $G$ has bounded relative
+$L^1$ norm and supremum $O(D^3)$ by \eqref{eq:Gcoef}. In the
+square of $W_i$ at a fixed mark, two copies may share zero, one
+or two more labels. In the case of one shared label, the supremum
+of the integral of $|G|$ over one unshared position is at most a
+polynomial in $D$ by the same kernel decomposition. Thus integration
+against the bounded factorial densities gives the polynomial bound.
+
+\begin{lem}\label{lem:project}
+For $1\le k\le C_*\Th$,
+\begin{equation}\label{eq:wproj}
+ \|Q_k w\|_2\le C k X^2 .
+\end{equation}
+\end{lem}
+\begin{proof}
+We first give two estimates used in the proof. Write $F_0$ for
+one dyadic piece of $F$, with positions $a,b',c'$ in decreasing
+order of scale, the top two comparable to $K$ and the last of scale
+$L$. Denote by $\|\cdot\|_{1,\mathrm{rel}}$ the integral of the
+absolute value with $b'$ fixed. Then
+\begin{align}
+ &\|F_0\|_{1,\mathrm{rel}}
+ +\|\dist(a,b')\,|\nabla_a F_0|\|_{1,\mathrm{rel}}
+ +\|\dist(c',b')\,|\nabla_{c'} F_0|\|_{1,\mathrm{rel}}
+ \le C_M K^{-4}d_M(K).
+ \label{eq:momentkernel}
+\end{align}
+Use as independent momenta those at $a,c'$, dual to $a-b',c'-b'$.
+For $L>1$ the smooth symbol bounds in the proof of \eqref{eq:Gcoef}
+give this immediately by rescaling the two variables at $K,L$.
+The same applies to the part smooth in the low variable when $L=1$.
+The remaining part then has a factor $r_j\wh b_i(r)$, where $r$
+is the momentum at $c'$. On an annulus of radius $l\le1$ in $r$
+this gains $l$ with rescaled derivatives. For the last term
+of \eqref{eq:momentkernel} the derivative gains another $l$,
+and the spatial weight costs $l^{-1}$. The sum over $l$ converges,
+including for the first two terms, and the remaining part has zero
+coefficient at $r=0$. The Euclidean estimates imply the periodic
+ones by periodization and the use of torus distance.
+
+For the second estimate, project separate coordinates of a factorial
+measure to smooth balls. If all projection scales are $O(B)$ with
+$1\le B\le C\Th$, the resulting densities for $z\Wick2,z\Wick3$
+have $L^2(\PP)$ norm, uniformly at given positions, at most
+\begin{equation}\label{eq:shortdensity}
+ C_\delta B^\delta X^2 B^3
+\end{equation}
+for every $\delta>0$. Translation invariance allows use of
+\eqref{eq:ball} at each position. With ordinary products use it
+for two factors and bound the third, if present, by the count
+cutoff \eqref{eq:count-tail}. The discarded part is smaller than
+any power of $D^{-1}$ by H\"older and the bounded fixed moments.
+Identifying two labels costs $C\eps B^3$ times a smoothed count,
+by bounding one kernel by its supremum. A triple identification
+costs $C\eps^2 B^6$. These are admissible since $\eps B^3\le C$
+and $\eps\le X^2$. We will also use the following version. For
+$\nu_x z_y z_t$ with the last two scales $O(B)$ and the first
+$O(k)$, $B\le k\le C\Th$, the bound is $C_\delta k^\delta X^2 B^3$.
+In fact one can take the cutoff on the first factor and use the two
+smaller scales for \eqref{eq:ball}. Every identification still costs
+at most $C\eps B^3$ per removed label since the largest-scale kernel
+in a block can always be kept under the count integral.
+
+Write $\psi$ for the translated convolution kernel of $Q_k$,
+so $\|\psi\|_1\le C$ and $\|\nabla\psi\|_1\le Ck$.
+We must estimate the random integral
+\[
+ \int \psi(x)\nabla_x F(x,y,t)\nu_x z_y z_t
+\]
+with the factorial convention. In a piece with $K\le k$ the input
+coordinates may be smoothly projected at $C k,C K,C K$, respectively,
+by the frequency support of the deterministic integrand. The last
+version of \eqref{eq:shortdensity} and \eqref{eq:Gcoef} bound the
+$L^2(\PP)$ norm by $C_\delta k^\delta X^2$ per piece. The sum is
+at most $C k X^2$, including $O((1+\log k)^2)$ pieces.
+
+For $K>k$ use $\nu_x=z_x+\alpha\dd x$. In the mean term integrate
+by parts onto $\psi$. In the centered term use symmetry to replace
+the integrand by
+\[
+ \tfrac13\sum_{i=1}^3 \psi(x_i)\nabla_i F .
+\]
+This replacement is made for the whole symmetric sum of the pieces
+with $K>k$. Now take one piece $F_0$ and subtract $\psi(b')$ inside
+the sum, using $\sum_i\nabla_iF_0=0$. The resulting test has absolute
+integral in all three variables at most
+\begin{equation}\label{eq:gradcancel}
+ C_M k K^{-4} d_M(K).
+\end{equation}
+For instance the integral, in $b'$ at fixed differences, of
+$|\psi(a)-\psi(b')|$ is bounded by $Ck\dist(a,b')$.
+Use \eqref{eq:momentkernel} for both differences. The mean term
+has the same bound by the first term of \eqref{eq:momentkernel}.
+The two large coordinates can be projected at $C K$, and the last
+at $C\max(k,L)$, ignoring any integrated coordinate. Thus for
+$k<K\le\Th$ the norm is bounded after summation by
+\[
+ C_\delta X^2 k\sum_{K>k}K^{-1+\delta}(1+\log K)\le C k X^2
+\]
+using \eqref{eq:shortdensity} and $0<\delta<1$.
+
+If $K>\max(k,\Th)$, the $L^2(\PP)$ bound on the projected densities
+from \eqref{eq:rawfast}, now keeping distinctness, is
+$C\eps K^3(1+\eps L^3)^{1/2}$, since $\eps k^3\le C$.
+This holds for two or three coordinates and for each choice of
+background factors. Multiplying by \eqref{eq:gradcancel}, then
+summing in $L$ and $K$, gives at most
+\[
+ C k\eps\sum_{K>\Th}K^{-1}d_M(K)
+             (1+\log K+\sqrt\eps K^{3/2})
+ \le C k\eps\left(\frac{1+\log\Th}{\Th}+\sqrt{\eps D}\right).
+\]
+This proves \eqref{eq:wproj}.
+\end{proof}

@@ -1,0 +1,65 @@
+\appendix
+\section{A shorter argument for the quotient alone}\label{sec:quotient}
+For readers interested in the limit in Theorem~\ref{thm:wu}, we
+record a route that does not require the sharp bound on the
+remainder. It uses the same two squares and the same finite
+inequalities. It omits Lemma~\ref{lem:project}, the refinement
+\eqref{eq:score-fine} and the high-frequency $W_i$ calculation in
+Lemma~\ref{lem:epsc3}. In particular it never needs a projection
+bound for the three-particle field in the proof of the fourth
+moment estimate.
+
+Keep the definitions of $X,R,R_*$ and use, in place of
+\eqref{eq:budget}--\eqref{eq:small},
+\[
+ \mathcal Y^2=R+\eps^2\log D,\qquad
+ \text{admissible error}=o(\mathcal Y^2).
+\]
+We give the changes in order.
+
+\paragraph{Fourth moment.}
+The count and concentration estimates still give $X=o(1)$ and
+\eqref{eq:ball} directly. In \eqref{eq:four} apply the proof of
+the $r_i$ estimate to $s_i$ itself. The bound in
+\eqref{eq:four-score} becomes $C\sqrt R\,k^{-1+\delta}Y_k^2$,
+with the same improvement at each fixed $k$. The nonlinear term
+in that proof is unchanged. Hence
+\[
+ X^4\le C\eps^2+C\eps X^2+o(1)\sqrt R\,X^2+o(X^4),
+ \qquad X^4=O(\eps^2)+o(1)R=o(\mathcal Y^2).
+\]
+This proves all the estimates in \eqref{eq:errtools} with $\mathcal Y$ in
+place of $\cR$ and the new error convention. For example
+$X^2\mathcal Y=o(\mathcal Y^2)$, $\eps \mathcal Y=o(\mathcal Y^2)$ and
+$\eps^2 X^\tau(1+\log D)^j\le
+\eps^{\tau/2}(1+\log D)^j X^4$ for $0<\tau\le4$.
+Lemma~\ref{lem:separate} uses only \eqref{eq:ball} and the modulus.
+
+\paragraph{Moments.}
+In Proposition~\ref{prop:ledger} use \eqref{eq:score-est} and
+$\sqrt R\le \mathcal Y$. These bounds are at least as strong as
+\eqref{eq:score-fine} with $\cR$ replaced by $\mathcal Y$, since $K,\Th\ge1$.
+Thus the same power check gives a total bound $C(X^4+X^2\mathcal Y)$.
+For Lemma~\ref{lem:epsc3}, the only score range needing a change
+is $K\ge L>\Th$. Use the estimate without allowance in
+\eqref{eq:score-est} for all $K$ in this range. The total is at most
+\[
+ C\eps^2\sqrt R\sum_K K d_A(K)\le C\eps \mathcal Y=o(\mathcal Y^2).
+\]
+This disposes of the score without expanding $W_i$. The marked-label
+terms and Lemma~\ref{lem:pair} go through unchanged, using
+$\sqrt R\le \mathcal Y$. Every error in \eqref{eq:C3final} and \eqref{eq:W}
+is now $o(\mathcal Y^2)$.
+
+\paragraph{Absorption.}
+The inequality $R\le2R_*+18\eps\cV^{-1}\E\sum_i|W_i|^2$ and
+\eqref{eq:W} give $\mathcal Y^2\le 2R_*+C\eps^2\log D+o(\mathcal Y^2)$.
+Consequently the error in \eqref{eq:completed} is
+$o(1)R_*+o(\eps^2\log D)$. The square absorbs the first term.
+Sections~\ref{sec:coefficient} and~\ref{sec:transfer} then give
+\[
+ \frac{e_v(\rho)}{4\pi a\rho^2}
+ =1+B_{\rm L}\sqrt\gamma+W\gamma\log\gamma
+       +o\big(\gamma|\log\gamma|\big).
+\]
+This already implies the asserted value of the quotient.

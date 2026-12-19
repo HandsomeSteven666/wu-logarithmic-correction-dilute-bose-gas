@@ -1,0 +1,217 @@
+\section{Problem, normalization and proof strategy}\label{sec:overview}
+The kinetic energy of each particle is $-\Delta$. In a cube of side $L$
+let $E_v(n,L)$ be the infimum of the Rayleigh quotient of
+\[
+ H_n=\sum_{i=1}^n-\Delta_i+\sum_{1\le i<j\le n}v(x_i-x_j)
+\]
+with Dirichlet conditions. We use symmetric wave functions. For hard
+spheres of exclusion distance $a$ take the infimum of the kinetic form
+over functions vanishing a.e. whenever $|x_i-x_j|\le a$ for some pair.
+The energy per unit volume is
+\[
+ e_v(\rho)=\lim_{n,L\to\infty,\ n/L^3\to\rho} L^{-3}E_v(n,L).
+\]
+The limit at a given density precedes every assertion about small density.
+At the densities considered here this limit exists and has the same
+value for periodic conditions with periodized interactions, as proved
+in Section~\ref{sec:transfer}. Throughout, $\log$ is the natural logarithm.
+For a bounded nonnegative radial potential of compact support, nonzero
+on a set of positive measure, the scattering length $a$ is fixed by
+\[
+ (-2\Delta+v)f=0,\qquad f(x)=1-a/|x|\quad (|x|>\text{range of }v).
+\]
+In particular $\int vf=8\pi a$. For a measurable radial repulsion
+$v$ of finite range, allowing the value $+\infty$, use the quadratic
+form with interaction energy defined by monotone truncation.
+Let $a=\lim_{m\to\infty}a(\min(v,m))$. The variational formula
+\eqref{eq:scatterform} shows that these scattering lengths increase
+and are bounded by the range. For the upper bound by the range
+one can use the radial test $(1-b/|x|)_+$ for a range $b$, with
+its tail cut off at infinity. We verify the hard-sphere value in
+Section~\ref{sec:transfer}. The constants in the problem are
+\[
+ B_{\rm L}=\frac{128}{15\sqrt\pi},\qquad
+ W=8\left(\frac{4\pi}{3}-\sqrt3\right),\qquad
+ \gamma=\rho a^3 .
+\]
+\begin{thm}[Proposed result]\label{thm:wu}
+For a fixed nonnegative measurable radial interaction of finite range,
+including hard spheres, with $a>0$, the expansion as $\rho\downarrow0$ is
+\begin{equation}\label{eq:result}
+ e_v(\rho)=4\pi a\rho^2
+ \left(1+B_{\rm L}\sqrt\gamma+W\gamma\log\gamma
+           +O_v(\gamma)\right).
+\end{equation}
+The error constant and the threshold on $\gamma$ can be taken
+uniformly for bounded range divided by $a$. In particular,
+\[
+ \lim_{\rho\downarrow0}
+ \frac{e_v(\rho)/(4\pi a\rho^2)-1-B_{\rm L}\sqrt\gamma}
+      {\gamma\log\gamma}
+ =8\left(\frac{4\pi}{3}-\sqrt3\right).
+\]
+\end{thm}
+Wu's original calculation concerns hard spheres \cite{Wu}.
+Effective field theory and the three-body scattering hypervolume
+give further physical derivations and predictions about the constant
+at the next order \cite{BN,Tan}. We address the error in the
+expansion for the exact many-body infimum.
+The second term is the Lee--Huang--Yang term \cite{LHY,FS,FSH,BBCOS}.
+Theorem 1 of Brooks, Oldenburg, Saint Aubin and Schlein \cite{BOSS}
+gives the required upper estimate, with $O(\gamma)$ inside the
+parentheses, for the bounded potentials above. In particular a fixed
+smooth nonnegative radial reference interaction of compact support
+is in $L^2$, is stable, and has no two-body bound states, as required
+there. The proof for a fixed
+box in the Gross--Pitaevskii regime \cite{COSS} has a different order
+of limits. The main issue here is the lower estimate. Since $\log\gamma$
+is negative, it is an upper estimate on the quotient obtained by dividing
+the remainder after two terms by $\gamma\log\gamma$.
+
+We start with $v\in C_c^\infty$, set $a=1$ by scaling, and defer the
+transfer between potentials to Section~\ref{sec:transfer}. That section
+uses the comparison method of Yu and Qian \cite{YQ}. Local count
+bounds and ground-state path estimates in the work on depletion
+\cite{OAI} motivated the use of bounds uniform in the total volume. We
+do not assume a thermodynamic depletion estimate.
+
+\subsection{A lower bound with a chemical potential}
+Put $\eps=\sqrt\rho$, $D=\eps^{-1}$ and use length unit $D$.
+The scaled potential is $v_\eps(x)=\eps^{-2}v(x/\eps)$. Write
+$g=8\pi$, $c=g/2=4\pi$. Work on a torus $\Lambda$ of side $s$ and
+volume $\cV=s^3$, with periodized interactions. In the scaled variables
+define
+\[
+ \cE=\min_{n\ge0}\inf\operatorname{spec}(H_n^\eps-gn),\qquad
+ \cK_n=H_n^\eps-gn-\cE.
+\]
+The minimum is attained for small $\eps$ by the local estimate below.
+On each sector the energy infimum is unchanged if particle labels are
+distinguished. Indeed the square root of the permutation average of
+$|\psi|^2$ does not increase the kinetic energy. Thus $\cK_n\ge0$
+also on labelled states. Let $N$ be any minimizing number and $\Psi$
+the normalized positive ground function in that sector. Positivity
+improvement gives uniqueness in each nonempty sector and translation
+invariance. A constant product trial with
+$n=\lfloor bD\cV\rfloor$ for small fixed $b>0$ gives
+$\cE\le -c_0D\cV$, since its interaction energy is
+$n(n-1)\eps\int v/(2\cV)$. Hence $N\ge c_0 D\cV/g$.
+Define
+\[
+ \nu=\eps\sum_i\delta_{x_i},\qquad
+ \alpha=\frac{\eps N}{\cV},\qquad z=\nu-\alpha\dd x .
+\]
+We integrate configurations against $\Psi^2$ and use the notation $\E$
+for this expectation. All estimates below concern $\eps\to0$ and
+$s\to\infty$, with the latter taken first. Equivalently, to obtain
+a lower bound we can argue along arbitrary diagonals with $s$ as
+large as necessary at each $\eps$. We may assume $s\ge\exp(D^2)$ and
+that deterministic Fourier sums specified below have approached their
+infinite-volume limits to any prescribed accuracy. This does not
+impose a relation between $n$ and $L$ in the theorem.
+
+The estimate to be shown is
+\begin{align}
+ \eps \cV^{-1}\cE
+ &\ge c\alpha^2-g\alpha
+    +c B_{\rm L}\alpha^{5/2}\eps
+    -g W\alpha^3\eps^2\log D-C\eps^2 .
+ \label{eq:grand}
+\end{align}
+We will have $\alpha\to1$. The first two displayed terms equal
+$-c+c(\alpha-1)^2$. The cost of replacing $\alpha^{5/2}$ and
+$\alpha^3$ by $1$ in the next two terms together is at most
+$C(\eps+\eps^2\log D)|\alpha-1|$, absorbed at a loss $O(\eps^2)$.
+A Dirichlet trial state can be extended by zero to a torus whose side
+exceeds the box side by more than the interaction range. Testing the
+grand infimum with this state and taking the thermodynamic limit shows
+that $e_v(\rho)/\rho^2$ is bounded below by $g$ plus the lower limit
+of the left side of \eqref{eq:grand}. Here the physical energy per
+volume is $\eps^5$ times the scaled energy per volume. Since
+$\log\gamma=-2\log D$, this proves the lower bound in
+\eqref{eq:result} once \eqref{eq:grand} is established.
+
+\subsection{Structure of the argument}
+We use the following three steps.
+\begin{enumerate}
+\item A local density fluctuation of fixed relative size has probability
+smaller than any inverse power of $D$. To see why this matters,
+multiplying the wave function by a slowly varying weight can select a
+polynomially rare event at energy cost $o(1)$. We show that the limiting
+one-body kernel of every such selection is the constant one.
+\item Subtract a sum of two-particle vector fields from
+$\nabla_i\log\Psi$. A nonnegative square of the difference remains in the
+energy. Integration by parts with this difference bounds moments of
+$z$. The product of two vector fields at a common particle has a
+three-particle part. Its first two contractions determine the choice of
+the vector field.
+\item Invert the free three-particle Laplacian at high frequencies in
+the centered three-particle part. A second completion of the square
+contributes at the very order under investigation. All terms that can
+accumulate a logarithm are retained explicitly. Section~\ref{sec:ledger}
+gives the summation argument used to discard the other terms.
+\end{enumerate}
+Throughout, $C$ denotes a finite constant independent of $s,D$.
+It may depend on the fixed interaction, on fixed test functions and on
+fixed moment orders. A subscript indicates a dependence that needs to
+be tracked separately.
+
+\subsection{Where the logarithm enters}\label{sec:route}
+It is useful to trace the coefficient backwards. In the scaled
+energy, every entry of the last column below is to be multiplied
+by $\alpha^3\eps^2\log D$. The two numerical constants
+$A_0,D_0$ are evaluated in \eqref{eq:AD}.
+\begin{center}
+\begin{tabular}{@{}p{.49\linewidth}l r@{}}
+\toprule
+Contribution & Equation & Coefficient\\
+\midrule
+Scalar part of the two-particle square
+  & \eqref{eq:scalar} & $16\pi^2$ \\[3pt]
+Two-point terms from differentiating the three-particle kernel
+  & \eqref{eq:C3final}, \eqref{eq:J} & $24A_0-48D_0$ \\[3pt]
+Two shared labels in the norm of the three-particle field
+  & \eqref{eq:W}, \eqref{eq:completed} & $-6A_0$\\
+\midrule
+Sum & \eqref{eq:grand} & $-8\pi W$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first field $b$ in \eqref{eq:u} uses the logarithm of the
+scattering function at short distances. Its long-distance part is
+selected by a scalar quadratic equation in momentum space that
+cancels the leading pair kernel $P$. Its next error could still
+contribute to the logarithm. The cancellation in
+\eqref{eq:psharp} removes this possibility. The three-particle
+kernel $T$ in \eqref{eq:energy} remains. The inverse Laplacian
+in \eqref{eq:F} produces a gradient term paired with
+the first residual $s_i$. When differentiation brings in a label
+already present, the resulting two-point terms give the second row.
+Completing the square against the gradient leaves the nonnegative
+quantity $R_*$ and subtracts the norm that gives the third row.
+
+\paragraph{How the estimates close.}
+The principal quantities that depend on the unknown ground state are
+\[
+ R=\frac{\eps}{\cV}\E\sum_i|s_i|^2,\qquad
+ R_*=\frac{\eps}{\cV}\E\sum_i|s_i-3W_i|^2,\qquad
+ X=\max\left(\sqrt\eps,\sup_{k\le D^{1/3}}
+            k^{-3/2}\|\LP_k z\|_4\right).
+\]
+Here $\LP_k$ resolves wavelengths of order $1/k$ with a single
+low-frequency ball at $k=1$. The norms include expectation and
+normalized spatial integration. The threshold $D^{1/3}$ is the
+inverse mean particle spacing up to a bounded factor.
+First, Section~\ref{sec:rigid} and the count bounds give $X=o(1)$.
+Next, Lemma~\ref{lem:project} controls the projection of
+$\eps\sum W_i\delta_{x_i}$ in terms of $X$ alone. This gives
+$X^4\le C\eps^2+o(1)R_*$ by Proposition~\ref{prop:four}.
+Sections~\ref{sec:ledger}--\ref{sec:cubic} retain a small explicit
+multiple of $\sqrt R$ in \eqref{eq:budget} until the full norm of
+$W_i$ has been estimated. They then give
+$R\le C(R_*+\eps^2\log D)$ and allow all errors to be absorbed
+at cost $R_*/2+C\eps^2$. Using $R$ in place of $R_*$ in the
+fourth moment bound would risk losing the logarithmic term.
+Appendix~\ref{sec:quotient} gives a shorter way to prove the limit
+of the quotient if an $o(\gamma|\log\gamma|)$ remainder suffices.

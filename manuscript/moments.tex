@@ -1,0 +1,163 @@
+\section{Counting and integration by parts}\label{sec:mom}
+All spatial $L^p$ norms of random fields below use
+$\E\cV^{-1}\int_\Lambda$, unless a deterministic kernel norm is
+specified. We work with dyadic scales $k=1,2,4,\ldots$. The scale one
+is a low-frequency ball, and the others are smooth annuli $|p|\asymp k$.
+Use a smooth real even partition of unity $\LP_k$ of this type. Fixed
+enlargements and a bounded number of neighboring pieces are allowed.
+Write $\Th=D^{1/3}$.
+We suppress thermodynamic errors $o_s(1)$ as in
+Section~\ref{sec:overview}.
+
+\subsection{Analytic conventions}
+At scale $k>1$ we use kernels translated arbitrarily, of the form
+$k^3 h(k\,\cdot)$, periodized, with $h$ Schwartz and Fourier support
+in a fixed annulus. At scale one we also allow the inverse transforms
+of smooth symbols off zero supported in a fixed ball satisfying
+\[
+ |\partial^j m(p)|\le C_j |p|^{-j},\qquad |m(0)|\le C.
+\]
+Call these low kernels. The estimates are uniform for fixed bounds
+on a sufficiently large finite number of seminorms. The periodic
+Mihlin theorem gives uniform $L^p$ operator bounds for $1<p<\infty$
+by rescaling to the unit torus \cite{Stein,DeLeeuw}. Equivalently,
+remove the zero coefficient, smoothly cut below half the first lattice
+frequency, and apply Euclidean Mihlin and multiplier restriction.
+The zero coefficient is a bounded averaging operator.
+Dyadic summation below one gives a pointwise kernel bound
+$C(1+\dist(x,0))^{-3}$ and a gradient bound
+$C(1+\dist(x,0))^{-4}$ for a kernel centered at zero. In particular
+the low kernels are uniformly in every deterministic $L^p$, $p>1$,
+and their gradients are in $L^1$. Projecting an arbitrary integrable
+function to any one annulus gives a mixture of translated kernels
+of that scale with total absolute coefficient at most its $L^1$ norm.
+
+We use two elementary counting rules. Let $a_k$ denote a nonnegative
+translated envelope $C k^3(1+k\dist(\cdot,0))^{-b}$ with $b\ge6$.
+For the first rule, take $h$ such envelopes at scales
+$k_1\ge\cdots\ge k_h\ge \Th$ with possibly different translations,
+integrate their product at a common center against distinct labels
+of $\nu$, and convolve the resulting field in the center with $a_l$,
+$l\le\Th$. Denote this nonnegative field by $P_{\mathbf k,l}$.
+That is,
+\[
+ P_{\mathbf k,l}(x)=\int a_l(x-y)
+   \int \prod_{i=1}^h a_{k_i}(X_i-y)\,\nu\Wick h(\dd X)\dd y .
+\]
+For fixed $1\le p<\infty$,
+\begin{equation}\label{eq:fast}
+ \|P_{\mathbf k,l}\|_p
+ \le C_p\left(1+\eps^h l^3\prod_{i=2}^h k_i^3\right)^{1-1/p}.
+\end{equation}
+This holds also with any subset of the labels replaced by Lebesgue
+measures. For integer $p$, expand $p$ copies and group equal labels.
+A new label has bounded integration cost by Lemma~\ref{lem:count}.
+In a copy with a nonempty set $S$ of labels used in earlier copies,
+the repeated labels cost a factor $\eps$ each. Integrate the largest
+scale of $S$ against the shared center, costing $C l^3$, and bound
+the remaining repeated kernels by their suprema. This is at most
+$C\eps^h l^3\prod_{i=2}^h k_i^3$, since $\eps k_i^3\ge1$.
+These integrations can be made in reverse order of the copies,
+after bounding the joint density of distinct labels. The first
+copy has bounded cost. This proves \eqref{eq:fast} by interpolation
+with $p=1$. With no averaging one may instead use
+\begin{equation}\label{eq:rawfast}
+ C_p\prod_i(1+\eps k_i^3)^{1-1/p},
+\end{equation}
+valid for any scales, by using suprema for every repeated kernel.
+
+We will also use the pair version
+\begin{equation}\label{eq:joined}
+ \left\|\int A_l(x-X_1)a_J(X_1-X_2)\nu\Wick2(\dd X)\right\|_p
+ \le C_p(1+\eps^2 l^3J^3)^{1-1/p},
+ \qquad l\le C\Th .
+\end{equation}
+Here $A_l$ is any nonnegative averaging kernel of bounded mass
+and supremum at most $C l^3$. As above, either label may be
+replaced by Lebesgue measure. In the same proof, a copy with
+one already used label costs at most $C\eps l^3\le C$ by
+integrating the other position, and a copy with both labels
+already used costs at most $C\eps^2 l^3 J^3$. This also proves
+the estimate with independent translations in the kernels.
+
+The second rule lets us use \eqref{eq:fast} against a product of
+slowly varying fields. A field $Z$ supported in frequencies
+$|p|\le C l$ satisfies $|Z|\le a_l*|Z|$ for an appropriate envelope,
+by smooth projection. Thus a product of a fixed number of such
+fields, even estimated in absolute value, may be paired with
+$P_{\mathbf k,l}$ instead of the unaveraged density by applying
+this observation to the product before taking its absolute value.
+The same holds if a product $B$ of positive convolution envelopes
+at scales $\le l$ multiplies $|Z|$. In fact the triangle inequality
+gives $B(y)\le C(1+l\dist(y,y'))^m B(y')$ for some fixed $m$.
+Apply this after reproducing $Z$ with a Schwartz kernel whose
+decay exponent exceeds $m+6$. Thus
+$B|Z|\le C a_l*(B|Z|)$, with decay exponent six in $a_l$.
+This form permits averaging before any pointwise truncation.
+All statements are uniform under relative translations.
+
+\subsection{Integration in one marked position}
+For a vector-valued test $H(x,Y)$, with $Y$ comprising $n-1$ other
+variables, set
+\[
+ S_n[H]=\pv\E\eps\sum_i s_i\cdot
+ \int H(x_i,Y)(\nu_{\neg i}-\alpha\dd y)\Wick{n-1}(\dd Y).
+\]
+If factors in a factorial integral are specified separately, we use
+$\bri{\,\cdot\,}_{!}$ for its expectation divided by $\cV$.
+For example
+\[
+ \bri{H\nu_x z_y}_{!}
+   =\pv\E\eps\sum_i\int H(x_i,y)(\nu_{\neg i}(\dd y)-\alpha\dd y).
+\]
+Integration by parts in one label gives
+\begin{align}
+ C_n[-\Div_x H]&=2S_n[H]+
+   2\alpha C_n\left[\int H(x,Y)\cdot b(x-w)\dd x\right]\nonumber\\
+ &\quad+2 C_{n+1}[H(x,Y)\cdot b(x-w)]\nonumber\\
+ &\quad+2\eps\sum_{j=2}^n
+ \left\langle H(x,Y)\cdot b(x-y_j)
+ \nu_x\nu_{y_j}\prod_{i\ne 1,j}z_{y_i}\right\rangle_{!}.
+ \label{eq:ibp}
+\end{align}
+In the linear term the new first variable is $w$. To verify this
+formula, expand each other centered factor. The field at $x$ either
+uses a new label or hits one of the already selected labels.
+A new label gives the first two field terms after centering both
+$x,w$, since $\int b=0$. A hit gives precisely the last line.
+The Lebesgue part of the differentiated coordinate integrates to
+zero. Smoothness at fixed $\eps,s$ justifies the identity.
+
+To invert the left side minus the linear term for a scalar first
+factor $\phi$, use the vector kernel $G_\phi$ given by
+\begin{equation}\label{eq:G}
+ \wh G_\phi(p)=\frac{ip\,\wh\phi(p)}
+ {|p|^2(1-2\alpha\wh u(p))},\qquad \wh G_\phi(0)=0 .
+\end{equation}
+It is a kernel of the same scale with normalization $C/k$ by
+\eqref{eq:sym1}. Indeed integration against $b(x-w)$ on that frequency
+has multiplier $-ip\wh u(p)$. The missed constant for a low kernel
+is harmless. Integrating the first variable of the centered factorial
+measure gives
+$-\eps\sum_{j=2}^n \nu_{y_j}\prod_{i\ne 1,j}z_{y_i}$ with the
+same distinctness rule. Indeed a term with $r$ other actual labels
+has first-coordinate mass $(N-r)\eps-\alpha\cV=-r\eps$.
+The lost term always carries $\cV^{-1}$.
+More explicitly, for a packet \eqref{eq:packet} a lost term is
+$-\eps\wh\phi(0)/\cV$ times a sum of expectations per unit volume
+of packets with the first factor removed and one uncentered slot.
+For fixed $D$ these expectations are uniformly bounded in $s$
+at fixed scales. One way to see this is to expand distinctness
+by partitions as in Section~\ref{sec:ledger}. A singleton low
+factor applied to $\nu$ is bounded in each fixed $L^p$, $1<p<\infty$,
+by the low multiplier theorem applied to a smooth projected
+count. Products in a block of size at least two are integrable
+in their common position using two $L^2$ norms and suprema on
+the rest, and the resulting counts have moments by
+Lemma~\ref{lem:count}. High factors cost at most fixed powers
+of their scales by the same argument. There are only finitely
+many integrations by parts in each branch below. The rapid
+cutoffs on the initial and inserted scales sum these polynomial
+bounds at fixed $D$. Thus all such zero-mode contributions are
+$o_s(1)$ even after summation.
+

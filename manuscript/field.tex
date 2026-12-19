@@ -1,0 +1,218 @@
+\section{The two-particle field}\label{sec:field}
+Use $\wh h(p)=\int e^{-ipx}h(x)\dd x$. The inverse measures on
+the torus and Euclidean space are respectively
+$\cV^{-1}\sum_{p\in(2\pi/s)\Z^3}$ and $\dd p/(2\pi)^3$.
+For nonzero momenta define radial functions in $\R^3$ by
+\begin{equation}\label{eq:ideal}
+ \wh u_*(p)=\frac{1-\sqrt{1+4\alpha c/|p|^2}}{2\alpha},\qquad
+ u_C=-1/|x|,\qquad \xi=u_*-u_C .
+\end{equation}
+Then $\wh u_C=-c/|p|^2$ and
+$g+2|p|^2\wh u_*-2\alpha |p|^2\wh u_*^2=0$.
+Put $d=\alpha c^2/(8\pi)=2\pi\alpha$. Near zero
+\begin{equation}\label{eq:xi}
+ \xi(r)=\xi(0)-dr+O(r^2).
+\end{equation}
+Indeed $\wh\xi=\alpha c^2|p|^{-4}+O(|p|^{-6})$ at infinity
+with differentiated symbol bounds. The inverse of $|p|^{-4}$ is
+$-r/(8\pi)$ up to an additive constant for this local computation.
+Subtract the leading term with a smooth high-frequency cutoff. The
+remainder has two continuous derivatives and is radial. For $j\ge2$
+its derivatives of order $j$ on $r\sim b\le1$ are $O_j(b^{2-j})$
+by summing its dyadic pieces. On $r\ge1$, the derivatives of $u_*$
+of order $j$ are $O_j(r^{-2-j})$, by integration by parts on each
+frequency annulus of \eqref{eq:ideal}.
+
+Let $\chi$ be a smooth radial cutoff equal to one on the unit ball
+and zero off the double ball. Fix $a_0>2$ larger than the physical
+range of $v$. Define
+\begin{align}
+ \ell_\eps(x)&=\eps^{-1}\log f(x/\eps),\nonumber\\
+ u&=u_*+\chi(x)(\ell_\eps-u_C)
+    -\chi(x/(a_0\eps))(\xi-\xi(0)),\qquad b=\nabla u .
+ \label{eq:u}
+\end{align}
+The scattering function is strictly positive. The field is smooth,
+odd and agrees with $\nabla\ell_\eps$ in the inner ball. On the
+torus take the sampled Fourier symbol with $\wh b(0)=0$, hence
+$b(0)=0$ in position space as well. Put
+\[
+ B(y-z)=\int b(x-y)\cdot b(x-z)\dd x,\qquad
+ P=v_\eps/\eps-2\Div b-2\eps |b|^2-2\alpha B .
+\]
+The zero mode of $B$ vanishes on the torus, while the Euclidean
+symbol $|p|^2\wh u^2$ has a nonzero limit at zero.
+
+\subsection{Fourier bounds and the scalar term}
+A bound with derivatives on $|p|\sim K$ means the same estimate after
+$j$ derivatives and multiplication by $K^j$ for each fixed $j$.
+Write $d_A(K)=(1+K/D)^{-A}$ for arbitrarily large fixed $A$.
+\begin{lem}\label{lem:symbol}
+Uniformly for $1/2\le\alpha\le2$, with derivatives on the upper bounds,
+\begin{align}
+ |\wh b|&\le C_A (1+K)^{-1}d_A(K),&
+ 1-2\alpha\wh u&\asymp 1+K^{-1}, \label{eq:sym1}\\
+ |\wh P|&\le C_A\eps(1+K)^{-1}d_A(K) .\label{eq:sym2}
+\end{align}
+Use the Euclidean symbol in \eqref{eq:sym2}. On $1\le K\le D$
+there is the stronger bound, again with derivatives,
+\begin{equation}\label{eq:psharp}
+ |\wh P|\le C(\eps/K)\left(K^{-1}+(\eps K)^{1/2}\right).
+\end{equation}
+The torus scalar term satisfies
+\begin{align}
+ \frac{\alpha^2}{2}\int_\Lambda P
+ &=c\alpha^2+c B_{\rm L}\alpha^{5/2}\eps
+     +16\pi^2\alpha^3\eps^2\log D+O(\eps^2)+o_s(1).
+ \label{eq:scalar}
+\end{align}
+Here $o_s(1)$ tends to zero at fixed $\eps$ as $s\to\infty$.
+\end{lem}
+\begin{proof}
+A smooth annular piece at radius $r$ satisfying
+$|\partial^j h|\le C_j M r^{-j}$ has symbol bounded by
+$C_{j,A}Mr^3(1+Kr)^{-A}$ with derivatives. This is rescaling and
+integration by parts. The same holds on a ball with the corresponding
+bounds throughout.
+
+Write $l=u-u_*$. For $a_0\eps<r<1$,
+$\ell_\eps-u_C=-\eps/(2r^2)+O(\eps^2/r^3)$ with the same relative
+derivative bounds. Inside the inner ball $l=O(1/r)$ with derivatives
+at scale $r$. Summing annuli gives $|\wh l|\le C\eps/(1+K)$ up to
+$D$. For $1\le K\le D$ put
+$E_K=\eps K^{-2}+\eps^2(1+|\log(\eps K)|)$. We have
+\begin{equation}\label{eq:l-asym}
+ \wh l(p)=-\pi^2\eps/|p|+O(E_K).
+\end{equation}
+Indeed $\widehat{r^{-2}}=2\pi^2/|p|$, the inner error has mass
+$O(\eps^2)$, and the errors up to radius $1/K$ sum to
+$O(\eps^2(1+|\log(\eps K)|))$. From $1/K$ up to unit radius
+use the annular bound on the $O(\eps^2/r^3)$ error with at least
+one power of $(Kr)^{-1}$. Beyond unit radius the change in the
+homogeneous tail contributes $O(\eps K^{-2})$ by taking at least
+three powers of $(Kr)^{-1}$. For $K>D$ use $u$ itself, smooth at
+scale $\eps$ and bounded there by $C/\eps$, giving
+$|\wh u|\le C_A K^{-2}d_A(K)$. This proves \eqref{eq:sym1},
+including positivity of its second expression for large $D$.
+
+Set $Q=v_\eps/\eps-2\Div b-2\eps|b|^2$. The scattering equation
+gives $Q=0$ for $r<a_0\eps$. For $2a_0\eps<r<1$ it gives
+\[
+ Q+2\Delta\xi=-4\eps\nabla\ell_\eps\cdot\nabla\xi
+                       -2\eps|\nabla\xi|^2
+     =4d\eps/r^2+O(\eps/r+\eps^2/r^3).
+\]
+On the inner and transition balls $Q+2\Delta\xi$ is $O(1/r)$,
+and for $r\ge1$ it is $O(\eps(1+r)^{-6})$, with corresponding
+derivative bounds. Thus $|\wh Q-2|p|^2\wh \xi|\le C\eps/(1+K)$ up to $D$,
+and on $1\le K\le D$ the difference is
+$8\pi^2 d\eps/|p|+O(E_K)$. This uses the same annular sums
+as in \eqref{eq:l-asym}, with an additional $O(\eps/r)$ term
+costing $O(\eps K^{-2})$. But
+$|p|^2\wh \xi=\alpha |p|^2\wh u_*^2$ and \eqref{eq:l-asym}
+gives
+\[
+ 2\alpha |p|^2(\wh u^2-\wh u_*^2)
+   =4\alpha c\pi^2\eps/|p|+O(E_K).
+\]
+The leading terms cancel. Since $t(1+|\log t|)\le C\sqrt t$
+for $0<t\le1$, this gives \eqref{eq:psharp}.
+For $K>D$ use $Q$, smooth at the origin
+with annular size at most $C/r$ up to unit radius and $O(r^{-4})$
+thereafter, to get $C_A K^{-2}d_A(K)$. This proves \eqref{eq:sym2}.
+
+For the scalar term, Parseval gives the Euclidean integral of
+$|b|^2$ in the thermodynamic limit. Integration of the scattering
+equation in logarithmic form gives
+$\int(v_\eps/\eps-2\eps|\nabla\ell_\eps|^2)=g$ by flux at infinity.
+Furthermore
+\begin{align*}
+ \int(|b|^2-|\nabla\ell_\eps|^2)
+ &=\int(2\nabla u_C\cdot\nabla\xi+|\nabla\xi|^2)
+      -8\pi d\eps\log D+O(\eps).
+\end{align*}
+The extra radial cross term on $2a_0\eps<r<1$ uses
+$\ell_\eps'-u_C'=\eps/r^3+O(\eps^2/r^4)$ and $\xi'=-d+O(r)$.
+The inner and outer changes cost $O(\eps)$ by \eqref{eq:u}. The
+negative of the first integral on the right is
+\[
+ \frac{c^2}{2\pi^2}\int_0^\infty
+ \left(1-\frac{4}{(1+\sqrt{1+4\alpha c/p^2})^2}\right)\dd p
+ = c B_{\rm L}\sqrt\alpha .
+\]
+The Fourier identity follows by pairing $\nabla u_C$ with
+$\nabla\xi$ by regularization, or integration by parts at the
+origin. Put $p=2\sqrt{\alpha c}\sinh t$ and use
+$\int_0^\infty(2e^{-2t}-e^{-4t})\cosh t\dd t=16/15$.
+This proves \eqref{eq:scalar}.
+\end{proof}
+
+\begin{rem}[Periodization]\label{rem:period}
+For nonzero modes in \eqref{eq:sym2} one may use the sampled
+Euclidean $P$ at cost $o_s(1)$ in pairing with a bounded two-point
+density. The only local product needing a comparison is $|b|^2$.
+On a central fundamental cube the periodic $b$ differs from the
+Euclidean one by $O(s^{-3})$ at fixed $\eps$. Pair opposite translates
+in the periodization and use oddness and $|\nabla b(x)|\le C|x|^{-4}$
+at infinity. To identify the sum, periodize the integrable derivative
+first. Its zero coefficient vanishes and integrating back gives the
+unique odd field with the stated Fourier coefficients. Thus the
+difference between the square and the periodized square tends to zero
+in $L^1$, by Cauchy--Schwarz and integrability of the Euclidean square.
+The extra constant mode for $P$ is $O(1/\cV)$ in position space and
+the centered two-point density integrated in one coordinate has
+total signed mass $-\eps\alpha$.
+\end{rem}
+
+\subsection{Factorial integrals and an exact identity}
+If $I$ is a list of marked particles, let $\nu_{\neg I}$ omit these
+labels. A superscript $[j]$ on $\nu$ means the product with $j$
+distinct labels. For $z=\nu-\alpha\dd x$, expand the product into
+particle and Lebesgue terms, requiring distinctness only between
+particle terms. Explicitly, for $[j]=\{1,\ldots,j\}$ let
+\[
+ z\Wick j(\dd X)=\sum_{I\subset[j]}(-\alpha)^{j-|I|}
+  \left(\eps^{|I|}\sum_{\substack{(i_l)_{l\in I}\\\mathrm{distinct}}}
+       \prod_{l\in I}\delta_{x_{i_l}}(\dd X_l)\right)
+       \prod_{l\notin I}\dd X_l .
+\]
+Empty products and the sum over the empty assignment are one.
+For mixed products require every uncentered slot to belong to $I$.
+In particular $\nu_x z_y z_t$
+under a factorial integral excludes the label at $x$ from both other
+particle terms. Write
+\[
+ C_j[F]=\pv\E\int F(X)\,z\Wick j(\dd X).
+\]
+For a translation invariant test this is the integral against the
+centered density with one position fixed. We have $C_1=0$. Set
+\begin{align*}
+ s_i&=\nabla_i\log\Psi-\eps\sum_{j\ne i}b(x_i-x_j),&
+ R&=\pv\E\eps\sum_i|s_i|^2,\\
+ T(x,y,t)&=\tfrac13\big[b(x-y)\cdot b(x-t)
+           +b(y-x)\cdot b(y-t)+b(t-x)\cdot b(t-y)\big].
+\end{align*}
+Expanding the square and integrating once by parts gives
+\begin{equation}\label{eq:energy}
+ \eps\cV^{-1}\cE= \tfrac12\alpha^2\int_\Lambda P-g\alpha
+       +R+\tfrac12 C_2[P]-C_3[T].
+\end{equation}
+To see the signs, let $D_i=\eps\sum_{j\ne i}b(x_i-x_j)$. Then
+\[
+ \int|\nabla_i\Psi|^2=\E\big(|s_i|^2-\Div_iD_i-|D_i|^2\big).
+\]
+The repeated neighbor in the vector-field square contributes
+$\eps|b|^2$ in the ordered pair term. With three distinct indices the
+only nonzero replacement of a particle measure by its mean is at
+the common vertex, giving $\alpha B$ in the ordered pair term.
+Replacing two or more measures gives zero.
+
+We have $R=O(1)$. The kinetic contribution is bounded by $g\alpha$
+since $\cE\le0$. For the field square, the part of $b$ above unit
+frequency has bounded $L^1$ norm and $\eps\|b\|_2^2\le C$, hence
+the assertion by $p_2,p_3$. The low-frequency field is a bounded
+$L^4$ multiplier of a smooth unit-scale convolution of $\nu$.
+Its squared modulus can be integrated against $\nu$ after smoothing
+$\nu$ at a fixed scale, by Fourier support. Use Cauchy--Schwarz
+and Lemma~\ref{lem:count}. The multiplier bounds used here are
+recalled below.

@@ -1,0 +1,108 @@
+\section*{Status and source notes}
+\addcontentsline{toc}{section}{Status and source notes}
+The only external many-body energy bound used in the proof is
+Theorem~1 of \cite{BOSS}, applied to one fixed smooth potential.
+Section~\ref{sec:transfer} gives the comparison argument in detail,
+including the uniformity needed for monotone truncations. Its
+annular estimate and interpolation of scattering functions are
+adapted from \cite{YQ}. The conditional local limit argument starts
+from estimates of the type used in \cite{OAI}. No priority claim is
+intended.
+
+\paragraph{Reproduction of finite checks.}
+The two integer calculations in \texttt{check\_powers.py} and
+\texttt{check\_paths.py} verify the inequalities in
+Section~\ref{sec:ledger}, respectively by minimization and by
+enumeration of all paths. Appendix~\ref{sec:hand} proves the
+inequalities without either computation. The latter program uses the opposite sign for
+exponents internally. The script \texttt{check\_identities.py}
+uses exact rational coefficients for a symmetric positive trigonometric
+wave function of five particles to check the algebra of
+\eqref{eq:energy}, \eqref{eq:ibp}, \eqref{eq:four},
+\eqref{eq:WW} and \eqref{eq:J} in a finite example.
+The script \texttt{check\_coefficient.py} computes $A_0,D_0$
+by numerical quadrature independently of their one-dimensional
+reductions. The general identities and the integral evaluations
+are proved in the text. The programs require only the Python
+standard library.
+
+\paragraph{Problem statements.}
+The formulations used for the literature search include
+\href{https://github.com/MColbrook/AIM/blob/main/problems/197-wu-bose-energy.md}{AIM problem 197},
+\href{https://openrsi.foundation/openrsi-physics/commons/p/PC-000592/}{Physics Commons PC-592}
+and the
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2862}{hard-sphere problem PC-90289}.
+They distinguish the canonical thermodynamic problem from the
+Gross--Pitaevskii limit.
+
+\begin{thebibliography}{99}
+\bibitem{Wu} T. T. Wu.
+Ground State of a Bose System of Hard Spheres.
+\emph{Phys. Rev.} \textbf{115} (1959), 1390--1404.
+\href{https://doi.org/10.1103/PhysRev.115.1390}{doi:10.1103/PhysRev.115.1390}.
+
+\bibitem{LHY} T. D. Lee, K. Huang and C. N. Yang.
+Eigenvalues and Eigenfunctions of a Bose System of Hard Spheres and
+Its Low-Temperature Properties.
+\emph{Phys. Rev.} \textbf{106} (1957), 1135--1145.
+\href{https://doi.org/10.1103/PhysRev.106.1135}{doi:10.1103/PhysRev.106.1135}.
+
+\bibitem{BN} E. Braaten and A. Nieto.
+Quantum Corrections to the Energy Density of a Homogeneous Bose Gas.
+\href{https://arxiv.org/abs/cond-mat/9712041}{arXiv:cond-mat/9712041}.
+
+\bibitem{Tan} S. Tan.
+Three-boson problem at low energy and implications for dilute
+Bose--Einstein condensates.
+\href{https://arxiv.org/abs/0709.2530}{arXiv:0709.2530}.
+
+\bibitem{FS} S. Fournais and J. P. Solovej.
+The energy of dilute Bose gases.
+\href{https://doi.org/10.4007/annals.2020.192.3.5}{\emph{Ann. of Math.}
+\textbf{192} (2020), 893--976}.
+\href{https://arxiv.org/abs/1904.06164}{arXiv:1904.06164}.
+
+\bibitem{FSH} S. Fournais and J. P. Solovej.
+The energy of dilute Bose gases II: The general case.
+\href{https://doi.org/10.1007/s00222-022-01175-0}{\emph{Invent. Math.}
+\textbf{232} (2023), 863--994}.
+\href{https://arxiv.org/abs/2108.12022}{arXiv:2108.12022}.
+
+\bibitem{BBCOS} G. Basti, M. Brooks, S. Cenatiempo, A. Olgiati and B. Schlein.
+The Lee--Huang--Yang energy for a dilute gas of hard spheres: an upper bound.
+\href{https://arxiv.org/abs/2603.13084}{arXiv:2603.13084} (2026).
+
+\bibitem{BOSS} M. Brooks, J. Oldenburg, D. Saint Aubin and B. Schlein.
+Third Order Upper Bound for the Ground State Energy of the Dilute Bose Gas.
+\emph{Commun. Math. Phys.} \textbf{407} (2026), article 163.
+\href{https://arxiv.org/abs/2506.04153}{arXiv:2506.04153}, Theorem 1.
+\href{https://doi.org/10.1007/s00220-026-05656-8}{Publisher version}.
+
+\bibitem{COSS} C. Caraci, A. Olgiati, D. Saint Aubin and B. Schlein.
+Third order corrections to the ground state energy of a Bose gas
+in the Gross--Pitaevskii regime.
+\href{https://doi.org/10.1007/s00220-025-05320-7}{\emph{Commun. Math. Phys.}
+\textbf{406} (2025), article 153}.
+\href{https://arxiv.org/abs/2311.07433}{arXiv:2311.07433}.
+
+\bibitem{YQ} H.-M. Yu and Q. Qian.
+Hard spheres at the Wu scale --- a one-sided bound and a reduction
+of the other side. \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/3650}{Physics Commons submission 3650},
+December 19, 2026.
+\href{https://github.com/hmyuuu/OP/blob/39e5b5b7a3a5b7f334e67e6109d6303a113bc3f8/problems/PC-090289-wu-log-correction-hard-sphere-bose/proof.md}{Versioned proof on GitHub}.
+
+\bibitem{OAI} OpenAI.
+Quantum Depletion for Fixed Bounded Repulsive Potentials.
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Quantum-Depletion-for-Fixed-Bounded-Repulsive-Potentials-October-5-2026/fixed-repulsion-quantum-depletion.pdf}{Research manuscript},
+October 5, 2026. See also the
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Quantum-Depletion-for-Fixed-Bounded-Repulsive-Potentials-October-5-2026/build/source/sections/setup.tex}{local density and removal estimates}.
+
+\bibitem{Stein} E. M. Stein. \emph{Singular Integrals and
+Differentiability Properties of Functions}. Princeton University
+Press, 1970.
+
+\bibitem{DeLeeuw} K. de Leeuw.
+On $L_p$ multipliers.
+\href{https://doi.org/10.2307/1970621}{\emph{Ann. of Math.}
+\textbf{81} (1965), 364--379}.
+\end{thebibliography}

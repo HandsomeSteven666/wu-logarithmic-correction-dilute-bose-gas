@@ -1,0 +1,504 @@
+\section{Summation of centered factorial moments}\label{sec:ledger}
+Here we prove the weighted estimates for the higher moments. The use
+of centerings matters particularly when two frequencies are large
+and all others are small.
+
+For a list $\mathbf k$ of dyadic scales define $M_n(\mathbf k)$
+as the supremum of $|C_n[F]|$ over the tests
+of the form \eqref{eq:packet},
+using the kernels of Section~\ref{sec:mom} with normalized bounds,
+independent translations and their real or complex components.
+Constants in the estimates allow fixed enlargements of the kernel
+classes. It is enough to use a fixed smooth annular projection with
+arbitrary translation for a high factor, since any other admissible
+one is the convolution of such a projection with a kernel of bounded
+$L^1$ norm. Since the expansion below has bounded depth, only
+finitely many enlargements of the projection windows and seminorm
+bounds are used. For instance, if $H$ is an integrable function of
+$m$ coordinates and $\psi_i$ are the output projection kernels,
+then the projected test has the representation
+\[
+ \int H(t_1,\ldots,t_m)\prod_{i=1}^m\psi_i(x_i-t_i)\dd t_1\cdots\dd t_m .
+\]
+It has total absolute coefficient at most $\|H\|_1$. For translation
+invariant $H$ use relative coordinates by setting $t_m$ equal to
+the common center and changing the other $t_i$ to $t_i-t_m$.
+The coefficient bound is then the relative $L^1$ norm, with one
+coordinate fixed. We use this observation also in
+Section~\ref{sec:cubic}.
+
+Only lists in decreasing order with $k_1\asymp k_2$
+can contribute, by translation invariance. We write them as
+$(K,K,L,M,\ldots)$, allowing constant factors. Put $M_0=1$ and
+$M_1=0$.
+
+\begin{prop}\label{prop:ledger}
+Each of the following sums belongs to $\err$ when its summands
+are multiplied by $d_A(K)$ for sufficiently large $A$.
+\begin{align}
+ &\sum_{K\ge L} K^{-4} M_3(K,K,L),\nonumber\\
+ &\sum_{K\ge L\ge M} K^{-2}L^{-1}M^{-1} M_4(K,K,L,M),
+ \label{eq:three-sums}\\
+ &\sum_{K\ge L\ge M\ge N'} K^{-3}M^{-3} M_5(K,K,L,M,N').\nonumber
+\end{align}
+\end{prop}
+
+\subsection{Estimates for terminating an expansion}
+For this subsection write a scale as $k_i=\Th^{a_i}$,
+$0\le a_i\le3$, and order the list $a$ decreasingly.
+Scales above $D$ will be treated at the end. A \emph{fast} entry is
+one with frequency above $\Th$, and their number is $h$. A comparable
+leading pair is grouped on the same side of this threshold. Define
+\[
+ \sigma(a)=\sum_{i\le h}(a_i-1)+\sum_{i>h}a_i,\qquad
+ \lambda_i=X k_i^{3/2}\quad(i>h).
+\]
+All bounds in this subsection allow a factor
+$C_\delta\Th^{\delta\sigma(a)}$ for any $\delta>0$, plus remainders
+smaller than every power of $D^{-1}$. In particular a fast scale just
+above $\Th$ has no cost growing as a power of $\Th$ from this
+allowance.
+
+If $h=0$, the bound for $M_n$ is
+\begin{equation}\label{eq:slowend}
+ C\prod_{\text{last }\min(n,4)}\lambda_i .
+\end{equation}
+For $h=2,3$ take the following numbers $r$ of factors, and take
+$r=0$ when $h\ge4$.
+\begin{center}
+\begin{tabular}{c|rrrrrrr}
+\toprule
+$n$&2&3&4&5&6&7&8\\ \midrule
+$h=2$&0&1&1&2&3&3&3\\
+$h=3$&--&0&0&1&2&2&2\\ \bottomrule
+\end{tabular}
+\end{center}
+The bound is $C$ when $r=0$. Otherwise it is
+\begin{equation}\label{eq:fastend}
+ C\prod_{\text{last }r}\lambda_i\,
+       \left(1+\eps^h k_{h+1}^3\prod_{i=2}^h k_i^3\right)^{r/4}.
+\end{equation}
+
+For a score term $S_n$ in \eqref{eq:ibp} with first factor
+$G_{\phi_K}$ and the common-center integral as in \eqref{eq:packet},
+we first have, with the same allowance,
+\begin{align}
+  C\frac{\sqrt R}{K}
+ \begin{cases}
+  \displaystyle\prod_{\text{last }\min(n-1,2)}\lambda_i,&h=0,\\[3pt]
+  \displaystyle\prod_{2\le i\le h}(\eps k_i^3)^{1/2},&h\ge2 .
+ \end{cases}\label{eq:score-est}
+\end{align}
+For an all-fast list this holds without any allowance.
+We also have the following bounds, now with an allowance
+$C\Th^{\sigma(a)/1000}$, using the quantity in \eqref{eq:budget}.
+\begin{align}
+ C\frac{\cR}{K}
+ \begin{cases}
+  \displaystyle K\prod_{\text{last }\min(n-1,2)}\lambda_i,&h=0,\\[3pt]
+  \displaystyle \Th^{\one_{h=n}}\prod_{2\le i\le h}(\eps k_i^3)^{1/2},
+        &h\ge2 .
+ \end{cases}\label{eq:score-fine}
+\end{align}
+
+\begin{proof}[Proof of the terminating bounds]
+We supply details since products in these estimates are factorial
+even at distances below the mean separation. After fixing any
+specified fast labels, expand the remaining slow factors by
+inclusion and exclusion of equal labels. Unrestricted singletons are
+ordinary $z$ fields. A block $I$ of $b\ge2$ equal labels gives
+\[
+ (-\eps)^{b-1}(b-1)!\int \prod_{i\in I}\phi_{k_i}(x-y)\nu(\dd x).
+\]
+Indeed this is the partition formula for distinct indices applied
+to the particle factors, after which each singleton recombines with
+its Lebesgue subtraction. Omitting prescribed labels replaces the
+measure in this formula and the singletons by their versions with
+these labels deleted. A deleted singleton costs at most
+$C\eps k_i^3$. For a block, keep the largest-scale kernel under
+the integral and take suprema on all the others. The resulting
+absolute bound is a smoothed count times
+$C\prod_{i\in I\setminus\{i_{\max}\}}\eps k_i^3$.
+If all kernels in a nonsingleton block are low kernels, two of them
+give a bounded integrable envelope by Cauchy--Schwarz, uniformly in
+the translations. More explicitly, their product is bounded by the
+sum of their squared envelopes. Hence the same estimate holds.
+A high-frequency kernel under an integral here is used only for a
+slow entry $k_i\le\Th$.
+
+By \eqref{eq:count-tail} smoothed slow counts and ordinary smooth
+fields may be bounded by $C k_i^{\delta'}$ at a cost smaller than
+every inverse power of $D$ in any fixed moment. This remains true
+in the presence of finitely many fast densities by
+\eqref{eq:rawfast} and H\"older. Since
+$\eps k_i^3\le1$ on slow entries and
+$\eps\min(k_i,k_j)^3\le\lambda_i\lambda_j$, the block bound
+can pay for all selected entries in the block, including its
+largest one. For example pair a selected largest one with one
+other entry, using the smaller one's factor to pay for both,
+or for the selected one alone. Every further selected entry
+has its own factor. Deleted singletons can also pay their own cost.
+
+For unblocked selected entries use the fourth moments in
+Proposition~\ref{prop:four}. When there are $r$ selected entries
+the resulting product, after the count cutoffs, is estimated in
+$L^{4/r}$. Low kernels with an order-zero singularity in the
+multiplier need no pointwise cutoff. On the event that some such
+field exceeds one in absolute value, the product of all these
+fields, restricted to the event, has $L^{4/r}$ norm $O(X^r)$.
+To see this, bound its $4/r$-th power on the event by a sum of
+sufficiently high powers of the individual fields and use the
+last assertion of Proposition~\ref{prop:four}. All other slow
+fields on this event can be bounded by the count cutoffs.
+The case $r=0$ follows using bounded moments.
+
+This proves \eqref{eq:slowend}. In the mixed case expand fast
+centerings into measures and means. For each choice of the fast
+labels use the deletion and block bounds just proved. The remaining
+ordinary slow factors are independent of the choice of those labels
+as functions of the full configuration. Their product before any
+cutoff has bandwidth $C k_{h+1}$, so the second counting rule of
+Section~\ref{sec:mom} allows averaging the fast density at this scale.
+One can use smooth positive envelopes on the slow counts before
+cutting them off. For the exceptional low-kernel event the same
+bound follows by first averaging against the absolute product, then
+making the split in H\"older's inequality. Now \eqref{eq:fast} with
+$p=4/(4-r)$ proves \eqref{eq:fastend}. For $r=0$ use
+\eqref{eq:rawfast} with $p$ arbitrarily close to one and take high
+moments on any low factors. This incurs only the stated allowance.
+
+For \eqref{eq:score-est} first take Cauchy--Schwarz against the
+marked $\nu$, which supplies $\sqrt R$. When $K>1$ the remaining
+square can be bounded by Jensen against the normalized absolute
+envelope of the first kernel, extracting $C/K$ outside the norm.
+For $h=0$ the extra smoothed count costs $K^{\delta'}$ and the
+previous proof with at most two selected factors applies to the
+$L^2$ norm. For $K=1$ the terms involving deletion of the marked
+particle contain a further low kernel evaluated there, so its
+product with $G_{\phi_1}$ is integrable. With no such deletion,
+convolution by $G_{\phi_1}$ is bounded on $L^2$, and the measure
+integrating its absolute square can be smoothed by Fourier support
+before clipping as in \eqref{eq:four-score}.
+
+If $h\ge2$, keep distinctness of all fast labels within each
+copy in the square, and their exclusion of the marked particle.
+A label shared by two copies costs $\eps$ times at most the
+smaller of its two kernel suprema. This is bounded by the product
+of $(\eps k_i^3)^{1/2}$ for the two occurrences. A label appearing
+once costs a bounded constant by $p_m\le C_m$. This gives
+$\prod_{2\le i\le h}(\eps k_i^3)$ in the squared norm.
+If unbounded low multipliers are present, apply H\"older to the
+nonnegative grouped integrals with exponent $1+\delta'$ for the
+fast part. After extracting the repeated-label costs the remaining
+distinct fast labels have at most the additional factors in
+\eqref{eq:rawfast}, with exponent $\delta'/(1+\delta')$. Taking
+$\delta'$ small enough accounts for all the allowances.
+
+We prove \eqref{eq:score-fine}. If $h=0$, expand the removal of
+the marked label in the partition formula. First consider the
+terms containing no such deletion. They have a field of the other
+$n-1$ variables at the common center, independent of which label
+was marked. Split $s_i=r_i+3W_i$. For $r_i$ use the preceding
+proof with $\sqrt{R_*}$. For the other term use Fourier support
+to insert $Q_K$ on $w$, equal to the identity on the support of
+$G_{\phi_K}$. The $L^2$ convolution norm of $G_{\phi_K}$ and
+\eqref{eq:wproj} then give $C X^2$ times the $L^2$ norm of the
+remaining field. Both prefactors are bounded by $C\cR$. In every
+term with a deletion at the marked label there is at least one
+additional factor bounded by $C(\eps K^3)^{1/2}$ even after paying
+for the selected entries. Indeed each removed kernel has cost
+$\eps k_i^3$, and
+$\eps k_i^3/\lambda_i\le(\eps k_i^3)^{1/2}$. For $K=1$ use the
+integrable product with $G_{\phi_1}$ as above. Thus the crude
+score estimate here suffices since
+\[
+ K^{-1}(\eps K^3)^{1/2}\sqrt R\le C\cR
+ \quad(K\le C\Th).
+\]
+
+For $h=n$ use $\sqrt R\le\sqrt{\log D}\,\cR\le C\Th\cR$.
+Suppose finally $2\le h<n$. In the proof of the fast estimate
+we can select the last slow entry in each copy in the square,
+at the cost of larger moments on the fast factors. After extracting
+the repeated-label costs, bound the product of the remaining distinct
+fast factors, including the first marked count, in $L^2$ by
+\eqref{eq:rawfast}. Bound the slow part of each copy in $L^4$
+as above, at cost $\lambda_n$ per copy times arbitrarily small
+allowances. After taking the square root this gives the bound
+\eqref{eq:score-est} with the extra factor
+\[
+ \lambda_n(\eps K^3)^{1/4}
+          \prod_{2\le i\le h}(\eps k_i^3)^{1/2}.
+\]
+Take the geometric interpolation of this bound with
+\eqref{eq:score-est}, using exponent $\beta$ on the extra factor.
+It costs at most $X^\beta\Th^{(3\beta/2)\sigma(a)}$.
+Since $X^\beta\sqrt R\le\cR$ and $3\beta/2<1/1000$, this proves
+\eqref{eq:score-fine} with room for the preceding allowances.
+\end{proof}
+
+\subsection{An expansion step}\label{sec:step}
+Apply \eqref{eq:ibp} with $G_{\phi_K}$ as first factor and keep the
+score contribution separately. We list the remaining operations,
+writing frequencies here as dyadic numbers. All estimates allow
+uniform constants. A dyadic piece $b_S$ of $b$ at $S>1$ has
+$L^1$ norm at most $C_A d_A(S)/S$ and absolute first moment at
+most $C_A d_A(S)/S^2$ by Lemma~\ref{lem:symbol}. The factor $d_A(S)$
+can be retained in all the estimates below.
+
+We use one frequency rule for both operations. Write
+$I(B,S)=\{\max(B,S)\}$ for noncomparable scales. For comparable
+scales, $I(B,S)$ consists of all scales from the low ball to
+$C\max(B,S)$. This is the triangle inequality for adding momenta
+of scales $B,S$. In the comparable case let $I_0(B,S)$ additionally
+allow an absent entry, indicating integration against the constant
+background. Otherwise set $I_0=I$. Fixed neighboring annuli are
+implicit. Sort every output and retain only feasible lists, with
+comparable first two entries, or the empty list. Singletons have
+zero expectation.
+
+\paragraph{New variable.}
+Remove the differentiated entry $K$ and add $S$ and an entry from
+$I(K,S)$. The cost at a specified output is
+\begin{equation}\label{eq:newcost}
+ \frac{1}{KS}\min(1,K/S).
+\end{equation}
+
+Indeed the product to decompose at the marked and new variables is
+$G_{\phi_K}(x)b_S(x-t)$, with the common center suppressed.
+When both are ordinary integrable kernels the product has the claimed
+$L^1$ bound. Project the two output variables to their actual
+annuli and resolve the product into translated kernels by convolution.
+If $S$ is much larger than $K$, symmetry of the centered density
+permits replacing $G_{\phi_K}(x)$ by
+$(G_{\phi_K}(x)-G_{\phi_K}(t))/2$, giving the stronger bound
+$C S^{-2}$ using $\|\nabla G_{\phi_K}\|_1\le C$. This works also
+when $K=1$ and $S>1$, including bounded $S$, since the estimate
+uses only the integrability of the gradient. In applying the
+frequency rule to the difference, its support is contained in the
+union of the original support and the support with the two legs
+interchanged. Both give the same list after sorting.
+If $S=1$ and $K$ is
+large, retain $b_1$ as a low
+factor in the new variable. More explicitly, in the two frequencies
+$p,q$ the symbol is
+$\wh G_{\phi_K}(p+q)\wh b_1(-q)$ up to the choice of sign for $q$.
+The smooth part, after bounding its derivatives at scales $K,1$,
+can be expanded into a Fourier series on an enlarged product of
+balls, at $\ell^1$ cost $C/K$. Translations of the original
+$G_{\phi_K}$ just translate the two factors. Each separated term
+uses a low kernel in $q$.
+
+\paragraph{Interaction with an existing label.}
+Choose any other entry $J=k_j$. Remove $K,J$ from the list and
+add an entry from each of $I_0(K,S)$ and $I_0(J,S)$. The cost is
+\begin{equation}\label{eq:oldcost}
+ \frac{\eps}{K}\min(S^2,J^3/S)\min(1,K/S).
+\end{equation}
+
+The kernel here is
+$G_{\phi_K}(x)\phi_J(y)b_S(x-y)$ times $\eps$. When $K>1$,
+use $\|G_{\phi_K}\|_1\le C/K$, and either
+$\|b_S\|_\infty\le C S^2$ or
+$\|\phi_J\|_\infty\|b_S\|_1\le C J^3/S$.
+If $J=1=S$, use the uniform $L^2$ bounds on $\phi_1,b_1$.
+At $S\gg K$ antisymmetrize the two factors preceding $b_S$,
+which is possible because the two measures in the last line of
+\eqref{eq:ibp} are both uncentered. The extra factor $K/S$
+follows from the first absolute moment of $b_S$ and the bounds
+on the derivatives of $G_{\phi_K},\phi_J$. It holds for $K=1$
+too, using the integrable gradients and bounded suprema.
+If $S=J=K=1$, the three low kernels have integrable product by
+Young's inequality with three $L^{3/2}$ norms. This proves
+\eqref{eq:oldcost}. In particular the sum of these absolute costs
+over $S$ is at most $C\eps J^2/K$. The frequency
+rules follow by adding opposite momenta of size $S$ to the old
+pair. A factor replaced by its mean is evaluated at zero frequency.
+Resolve the other output variables by the same convolution
+observation as before.
+
+Here are two details concerning uniformity in these rules.
+First, if $S=1$ and $1<K\le C$, the multiplier
+$\wh G_{\phi_K}(p+q)$ used in the new-variable rule is smooth with
+uniform bounds after removal of its translation. Use the same
+separation as for large $K$, now projecting the output $p$ to any
+of a bounded number of pieces, including the low ball.
+The case $K=S=1$ is considered below.
+Second, for the purpose of counting powers only, comparable scales
+can be made equal. In each completed term join successive dyadic
+indices, including the thresholds, whenever their gap is less than
+a fixed integer larger than all bandwidth constants. The number of
+indices in a term is bounded, so the diameter of every group is
+bounded. Use a common representative in each group, with a bounded
+multiplicity. Groups meeting $1,\Th,D$ may be assigned those scales.
+Assign a group meeting $\Th$ entirely to the slow side, using
+\eqref{eq:X} up to $C_*\Th$ with an appropriate fixed $C_*$.
+Every estimate changes by at most a fixed factor and every permitted
+drop is still covered by the equality rule. In particular the first
+two entries of every feasible nonempty list can be taken equal.
+
+\paragraph{At the low ball.}
+If all scales are one after at least one step, terminate by
+\eqref{eq:slowend}. At the start use that bound also for the
+all-low lists of lengths four and five. Only $M_3(1,1,1)$ needs
+an expansion at the low ball.
+For the new variable with all scales one, the four-factor integral
+is $O(X^4+\eps X^2+\eps^2)$. In fact the ordinary product, using
+$z$ in all four coordinates, pairs a smooth low projection of $z$
+and $b_1*z$ with $G_{\phi_1}$ applied to the product of the other
+two fields. This costs $C X^4$ by H\"older and the multiplier
+bounds. For clarity, the factorial correction with a single pair
+identified has a factor $\eps$ and a $\nu$ in place of that pair.
+Identifying the two ends of $b_1$ gives zero by oddness.
+Identifying the last two ordinary tests replaces their product by
+an integral of the product of two low kernels against $\nu$, a
+field of bounded $L^2$ norm. The other two fields remain in $L^4$.
+If an end of $b_1$ is identified with a test, the resulting
+three kernels along the identified variables are estimated as
+follows. Identifying the first end gives the integrable product
+$G_{\phi_1}\phi_1$ and leaves $b_1*z$ and the last field.
+Identifying the second gives the kernel
+$G_{\phi_1}(x-y)b_1(x-t)\phi_1(t-y)$,
+of bounded relative $L^1$ norm by Young's inequality. The remaining
+two $z$ fields in either case cost $C X^2$, since the $\nu$ factor
+can be smoothed by frequency support and has bounded $L^2$ norm.
+With at least two identifications the same products of kernels
+or their restrictions to diagonals have bounded norms, with
+the zero factor when the ends of $b_1$ meet. Each nonzero term
+costs $O(\eps^2)$ by the count bounds. In this argument every
+individual measure may be smoothly projected to a fixed ball
+before taking its norm, since the total frequency at a variable
+has bounded support. This treats the only product in the expansion
+with two unresolved low multipliers. The zero mode in
+\eqref{eq:G} contributes $o_s(1)$ as noted there.
+
+\subsection{Power count and proof of Proposition~\ref{prop:ledger}}
+Here are full details of a finite way to sum the estimates.
+Apply three expansion steps, stopping at every score, empty list or
+all-low list after the first step. For counting powers \emph{only},
+assign $\eps$ the cost $3$, $X$ the cost $3/2$ and $\cR$
+the cost $3$, where a cost $w$ means a factor $\Th^{-w}$. A factor
+$k_i^{-1}$ thus costs $a_i=\log_{\Th} k_i$. The three starting
+costs in \eqref{eq:three-sums} are
+\[
+ 4a_1,\qquad 2a_1+a_3+a_4,\qquad 3a_1+3a_4 .
+\]
+With $t=\log_{\Th} S$ and $j=\log_{\Th} J$, the costs for
+\eqref{eq:newcost} and \eqref{eq:oldcost} respectively are
+\[
+ a_1+t+(t-a_1)_+,\qquad
+ 3+a_1-\min(2t,3j-t)+(t-a_1)_+ .
+\]
+At termination, \eqref{eq:slowend} adds
+$\sum_{\rm selected}3(1-a_i)/2$. For \eqref{eq:fastend} add
+\[
+ \sum_{\rm selected}\tfrac32(1-a_i)
+       -\tfrac{3r}{4}\left(\sum_{i=2}^h a_i+a_{h+1}-h\right)_+ ,
+\]
+interpreted as zero for $r=0$. For the score use \eqref{eq:score-fine}. It adds
+\[
+ \begin{cases}
+  3+\sum_{\rm selected}3(1-a_i)/2,&h=0,\\
+  3+a_1-\one_{h=n}-\tfrac32\sum_{i=2}^h(a_i-1),&h\ge2 .
+ \end{cases}
+\]
+The empty list adds zero.
+
+The following finite check includes the cost of summing every scale.
+For each list encountered subtract $\sigma(a)/128$ once, and for
+each operation also subtract $\sigma((t))/128$ for its field scale.
+On a fixed
+ordering of all exponents and the thresholds $0,1,3$, with each
+exponent assigned to its side of $1$, the resulting total is concave
+on the order polytope. In particular the negative positive-part term
+in \eqref{eq:fastend} is concave. All other costs are linear on the
+chosen ordering. It suffices to check the vertices, whose entries
+are $0,1,3$. Within each ordered interval the list is a convex
+combination of lists with entries at the two endpoints. Use distinct
+ordered symbols $1_-$ and $1_+$ at the shared endpoint, so that
+slow and fast estimates are both checked. If an ordering collapses
+a strict scale inequality to equality, the equality rule allows its
+output as well, at the same cost. In particular, for either operation
+the set of possible sums of momenta only grows at equality.
+
+Appendix~\ref{sec:hand} proves the vertex inequalities by hand.
+The main observation is that the accumulated cost before reserves,
+minus the sum of the current frequency exponents, never decreases.
+For a separate check we give a finite enumeration below.
+\begin{center}
+\begin{tabular}{crcccc}
+\toprule
+Steps made & Lists & Score & Final estimate & Empty & Low stop\\
+\midrule
+0 &65  &6&--&--&--\\
+1 &125 &6&--&--&6\\
+2 &210 &6&--&6&6\\
+3 &330 &--&6&6&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+The entries are the minimum costs after subtraction. For
+reproducibility the following recurrence specifies the entire check,
+also implemented with integers in \texttt{check\_powers.py}.
+\begin{enumerate}
+\item Start with all decreasing lists of lengths $3,4,5$ from
+$\{0,1_-,1_+,3\}$ with the first two equal. Store the initial
+cost minus the reserve for that list.
+\item For each stored list, test each applicable termination by
+adding its stated cost. For the table, continue even from a low
+list, retaining its separate stopping check. Do not extend empty
+lists or lists at depth three.
+\item For each of the four choices of $t$, enumerate the new-variable
+operation and each choice of $j$ in the existing-label operation.
+Generate the output entries by the rules for $I,I_0$, including the
+option of absence exactly where stated. Sort, drop infeasible lists,
+add the operation cost and subtract the field and output reserves.
+Keep only the minimum per output list for the next depth.
+\end{enumerate}
+The last minimization is exact because both the feasible successors
+and all future costs depend only on the list and the remaining depth.
+Equivalently one can retain every path. For a second specification of
+the finite calculation, the membership test for the output of
+$I(B,S)$ is that the largest of the three symbols (input, field,
+output) occurs at least twice. For $I_0$ allow a fifth symbol strictly
+below zero for the output only, then erase it before sorting.
+At each step choose each \emph{distinct value} of $j$ once, since
+equal entries have identical costs. Retaining all resulting paths
+gives $65$, $1909$, $60486$ and $2011771$ prefixes at depths zero
+through three. The program \texttt{check\_paths.py} performs this
+enumeration independently. To make the terminal check more explicit,
+here are the minima for nonempty lists at depth three, multiplied by
+$128$ after subtracting all reserves.
+\begin{center}
+\begin{tabular}{c|rrrrrrrr}
+\toprule
+$h$&0&2&3&4&5&6&7&8\\ \midrule
+Minimum $\times\,128$&768&802&874&768&1024&1152&1280&1536\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus we have a lower bound of six plus all the reserves.
+Choose the allowance exponents in the analytic bounds strictly
+smaller than $1/256$. The remaining factors sum geometrically
+over all slow entries from $1$ up and fast entries from $\Th$ up.
+Every summation index occurs in a list or as an operation scale.
+Frequencies above $D$ can be
+clamped to $D$ for this check, with the same convention for equalities.
+Each scale first exceeding $D$ comes from the original cutoff or a
+piece of $b$. Their factors $d_A$ absorb any fixed powers of the excess
+ratios, including the multiplicities of subsequent projections. More
+explicitly, in three steps there are at most fourteen original or new
+scale choices and each weight is a product of a fixed number of
+powers. For maximum scale $2^jD$ every ratio to a clamped scale is
+at most $C2^j$, and the number of choices above $D$ is polynomial
+in $1+j$. Taking $A$ arbitrarily large pays for both.
+
+Finally restore the actual $X$ and $\cR$. The terminating
+estimates contain $X^r\cR^u$ with $r+2u\le4$, $u=0,1$. Thus the
+summed bound, up to constants, is at most a sum of terms
+\[
+ \eps^2 (X/\sqrt\eps)^r(\cR/\eps)^u
+ \le X^4+X^2\cR ,
+\]
+which belong to $\err$ by \eqref{eq:errtools}.
+This finishes the proof of Proposition~\ref{prop:ledger}.

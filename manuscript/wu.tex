@@ -1,0 +1,140 @@
+\documentclass[11pt,oneside]{article}
+\usepackage[a4paper,margin=26mm,headheight=14pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[shortlabels]{enumitem}
+\usepackage{fancyhdr,xcolor}
+\definecolor{navy}{HTML}{173750}
+\definecolor{teal}{HTML}{00645E}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,pdfauthor={OpenAI Codex, research draft},pdftitle={On Wu's logarithmic correction for the three-dimensional dilute Bose gas}]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.3em}
+\setlist{nosep,topsep=5pt}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Rea}{Re}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\,{\rm d}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\bri}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\av}{\mathop{\ooalign{$\int$\cr\hidewidth$-$\hidewidth\cr}}\nolimits}
+\newcommand{\dpn}{\frac{\dd p}{(2\pi)^3}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\wh}{\widehat}
+\newcommand{\vphi}{\varphi}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\hl}{\mathfrak l}
+\newcommand{\Wick}[1]{^{[#1]}}
+\newcommand{\pv}{\frac{1}{\cV}}
+\newcommand{\Th}{\mathsf T}
+\newcommand{\err}{\mathfrak e}
+\newcommand{\LP}{\mathsf P}
+\newcommand{\scat}{\mathrm{sc}}
+\newcommand{\ov}{\overline}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}Wu's logarithmic correction}
+\fancyhead[R]{\small\color{navy}Research draft}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{teal}\sffamily\bfseries MATHEMATICAL PHYSICS \quad / \quad RESEARCH DRAFT}\\[11pt]
+{\LARGE\bfseries\color{navy} On Wu's logarithmic correction for the\\[4pt]
+three-dimensional dilute Bose gas}\\[10pt]
+{\small Generated with OpenAI Codex \quad $\cdot$ \quad 19 December 2026}
+\end{center}
+\begin{abstract}
+We propose a proof of the logarithmic correction predicted by
+T.~T. Wu for the ground-state energy density of a three-dimensional
+gas of hard spheres. In units with kinetic energy $-\Delta$, let
+$a$ be the exclusion distance and $\gamma=\rho a^3$.
+Taking the thermodynamic limit first, the proposed result is
+\[
+ \frac{e_{\rm hs}(\rho)}{4\pi a\rho^2}
+ =1+\frac{128}{15\sqrt\pi}\sqrt\gamma
+   +8\left(\frac{4\pi}{3}-\sqrt3\right)\gamma\log\gamma
+   +O(\gamma).
+\]
+For the lower bound, conditioning on a density fluctuation leads to
+an equation for a positive one-body kernel. We show that its only
+possible limit is constant. We then complete two squares using
+two- and three-particle fields. Cancellation between three gradients
+controls the low frequencies of the second field. We estimate centered
+factorial moments by iterated integration by parts and evaluate two
+logarithmic integrals analytically. A comparison at fixed scattering
+length transfers the expansion from a smooth repulsion to finite-range
+radial repulsions, including hard spheres. For the smooth interaction
+we use the upper bound of Brooks, Oldenburg, Saint Aubin and Schlein.
+\end{abstract}
+\begingroup
+\setcounter{tocdepth}{1}
+\small\tableofcontents
+\endgroup
+\vfill
+\begin{center}
+\begin{minipage}{0.91\linewidth}
+\small\color{navy}
+\textbf{Research status.} This manuscript presents a proposed argument
+for independent review. Its analytic estimates have not been independently
+verified. The supplied programs check finite exponent inequalities,
+sample algebraic identities and the numerical value of the coefficient.
+\end{minipage}
+\end{center}
+\clearpage
+\input{overview}
+\input{local}
+\input{rigidity}
+\input{field}
+\input{moments}
+\input{fields3}
+\input{projection}
+\input{fourth}
+\input{tagbounds}
+\input{ledger}
+\input{pair}
+\input{cubic}
+\input{coefficient}
+\input{transfer}
+\input{quotient}
+\input{handcheck}
+\input{references}
+\end{document}

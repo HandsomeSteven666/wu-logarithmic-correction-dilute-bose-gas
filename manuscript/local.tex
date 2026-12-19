@@ -1,0 +1,199 @@
+\section{Uniform local estimates}\label{sec:local}
+\subsection{Counting particles}
+For the present subsection all constants can be chosen uniformly
+over bounded nonnegative radial potentials of scattering length one
+and range at most $b_0$, for fixed $b_0\ge2$. No bound on the height
+of the potential is needed for these constants.
+
+\begin{lem}\label{lem:count}
+For every fixed unit cube $Q$ with particle count $n_Q$ one has
+\[
+ \E n_Q^p\le (CD)^p\qquad (1\le p\le D).
+\]
+The normalized factorial densities
+\begin{equation}\label{eq:pm}
+ p_m(X)=\eps^m(N)_m\int|\Psi(X,Y)|^2\dd Y,\qquad
+ (N)_m=N(N-1)\cdots(N-m+1),
+\end{equation}
+satisfy $0\le p_m\le C^m$ for integers $1\le m\le D$. We take $p_m=0$
+for $m>N$.
+\end{lem}
+\begin{proof}
+We first prove the local two-particle bound in a way that keeps the
+constants independent of the potential height. Recall the elementary
+scattering inequality
+\begin{equation}\label{eq:scatterform}
+ 8\pi\eps\,|\xi|^2\le
+ \int_{\R^3}\left(2|\nabla U|^2+v_\eps|U|^2\right)\dd x
+ \qquad\text{if }U=\xi\text{ outside a bounded set}.
+\end{equation}
+Indeed $f(x/\eps)$ has energy $8\pi\eps$ by integration by parts
+and the exterior formula. Subtract $\xi f(x/\eps)$ from $U$.
+The cross term vanishes by the scattering equation, since at
+infinity the remainder is $O(1/|x|)$ and the flux is bounded.
+The lower bound is sharp by cutting the exterior tail off at
+arbitrarily large radius.
+
+Let $Q$ be a Neumann cube of side $b\ge4b_0\eps$. Fix $y\in Q$
+and $u\in H^1(Q)$ and write $\bar u$ for its cube average.
+The portion of $B_{2b_0\eps}(y)$ in the octant pointing into the
+longer half of each side belongs to $Q$. Reflect $u$ from that
+octant through the coordinate planes at $y$ to obtain $\tilde u$
+on the ball. Use \eqref{eq:scatterform}, translated to $y$, with
+\[
+ U=\bar u+\chi\big((x-y)/(b_0\eps)\big)(\tilde u-\bar u),
+\]
+where $\chi=1$ on the unit ball and zero outside the double ball,
+with bounded derivatives. By radiality the potential cost increases
+by a factor at most eight. The cutoff-gradient cost is bounded by
+$C\|u-\bar u\|_6^2\le C\|\nabla u\|_2^2$ by H\"older and the
+scale invariant Sobolev--Poincar\'e inequality in the cube. Thus
+\[
+ \eps|\bar u|^2\le C\int_Q\big(|\nabla u|^2+v_\eps(x-y)|u|^2\big)\dd x .
+\]
+Using also $\|u-\bar u\|_2^2\le C b^2\|\nabla u\|_2^2$ proves
+the Neumann two-particle lower bound $c_0\eps b^{-3}$, already
+with the kinetic energy of one member of the pair.
+
+For a cube of fixed side in $[1,10]$, subdivide into $j^3$ cubes,
+where $j^3$ is comparable to $\min(n,D^3)$, $j^3\le n/2$ and every
+side is at least $4b_0\eps$. This is possible for $n\ge2$ by taking
+the integer part of the smaller of $(n/2)^{1/3}$ and the allowed side
+ratio. Restrict to each assignment of labels and drop cross
+interactions. Within subcubes at least $n/4$ disjoint pairs can be
+formed. Thus the Neumann lower bound is
+\begin{equation}\label{eq:cell}
+ c_3 n\min(n/D,D^2)-C n .
+\end{equation}
+Tiling the torus proves coercivity in particle number for $D$ large
+and gives existence of a minimizer.
+
+Take a smooth partition in squares with one factor supported inside a
+fixed enlarged cube, equal to one on $Q$, and bounded gradients. Applying
+the partition to every particle, using \eqref{eq:cell} inside and
+$\cK_{N-j}\ge0$ on the remaining particles, gives the form inequality
+\begin{equation}\label{eq:localform}
+ \cK_N\ \ge\ c_4 n_Q\min(n_Q/D,D^2)-C n_{Q^+}
+\end{equation}
+where $Q^+$ is a fixed enlargement. This holds also if $Q$ is replaced
+by a cube of side two, by the same proof. The kinetic localization
+cost is bounded by $C n_{Q^+}$.
+
+Let $S=\sum_i\eta(x_i)$ with $0\le\eta\le1$ smooth, supported in a
+cube of side two, equal to one on the central unit cube and
+$|\nabla\eta|^2\le C\eta$. Write $M_p=\E S^p$, independent of the
+translation. Apply \eqref{eq:localform} for the supporting cube to
+$S^{(p-1)/2}\Psi$, $p\ge3$. For real multipliers $F$ the ground-state
+identity is
+\begin{equation}\label{eq:ground}
+ \langle F\Psi,\cK_N F\Psi\rangle=\E\sum_i|\nabla_iF|^2.
+\end{equation}
+The right side in this application is at most $Cp^2 M_p^{1-2/p}$.
+Covering $Q^+$ by a fixed number of translates of the unit cube and
+applying H\"older gives $\E n_{Q^+}S^{p-1}\le C M_p$. Therefore, for
+$1<A<D^2$,
+\[
+ c_4 A (M_p-(AD)^p)\le CM_p+Cp^2M_p^{1-2/p}.
+\]
+Choosing a large constant $A$ proves the moment bound for $p\le D$,
+with lower moments covered by interpolation.
+
+Testing the equation against $\Psi$ times a nonnegative function of
+the $m$ marked positions and dropping the nonnegative spectator form,
+kinetic squares and interactions gives, distributionally,
+$-\Delta_X p_m\le 2gm p_m$. Consequently $p_m\le e^{2gm}e^{\Delta_X}p_m$.
+On a product of unit cubes the integral of $p_m$ is at most $C^m$
+by H\"older and the count estimate. Summing the product heat-kernel
+suprema on the cubes proves \eqref{eq:pm}'s bound.
+\end{proof}
+
+Here are two consequences that will be used below. Uniformly in the
+center, for $1\le k\le C D^{1/3}$ and every fixed $\delta>0$, put
+\[
+ A_k(x)=\int k^3(1+k\dist(x,y))^{-6}\nu(\dd y).
+\]
+Then for a sufficiently large constant $C_0$ and every $p,b<\infty$,
+\begin{equation}\label{eq:count-tail}
+ \E (A_k-C_0 k^\delta)_+^p\le C_{p,b,\delta}D^{-b}.
+\end{equation}
+Indeed a cube of side $1/k$ has count $n$ with
+$\E(n)_m\le (C D/k^3)^m$ for $m\le D$. At threshold
+$M=C_1 k^\delta D/k^3$ use $m=\lfloor\min(M/2,D/2)\rfloor$.
+For $0<\delta<1$ this is at least a positive power of $D$ up to a
+constant. The probability is at most $2^{-m}$ on increasing $C_1$.
+The fixed moments of the normalized count are bounded by the same
+factorial estimate. Summing over translated cubes with summable
+weights gives \eqref{eq:count-tail}. Larger $\delta$ follow at once.
+In particular $\alpha\le C$.
+
+\subsection{Selection by a weight on the empirical measure}
+We record precisely which changes of measure will be used. Let
+$G>0$ be a smooth function of finitely many quantities $\nu(h)$,
+$h\in C_c^\infty$, $h\ge0$, $|\nabla h|^2\le C_h h$. We use products
+of positive factors, each depending on one statistic, with the
+logarithm of each factor constant outside a bounded interval. The
+functions, intervals and their number can vary along a diagonal so
+slowly that
+\begin{equation}\label{eq:tilt}
+ \sup\sum_i|\nabla_i\log G|^2\le D^{-1+o(1)},\qquad
+ \sup_i\big(|\nabla_i\log G|+|\Delta_i\log G|\big)\le D^{-1+o(1)} .
+\end{equation}
+We also require that deleting any fixed number of particles changes
+$G$ by a ratio $1+O(D^{-1+o(1)})$, uniformly, and that all these
+bounds hold on deleting particles. The support of the derivatives
+in physical coordinates is covered by $D^{o(1)}$ unit cubes in our
+scaled units. These conditions hold for fixed smooth cutoffs in
+statistics multiplied in the logarithm by $O(\log D)$, and along the
+slow diagonals used below. Normalize $\E G^2=1$ and set $\Phi=G\Psi$.
+
+\begin{lem}\label{lem:tilt}
+Suppose the unnormalized weight is at most one with squared norm
+at least $D^{-p}$ for a fixed $p$. For fixed $m$ the normalized
+factorial densities of $\Phi$ are bounded by $C_m$. Let
+\[
+ u_m(X)=\eps^{m/2}a_{x_1}\cdots a_{x_m}\Phi ,
+\]
+where $a_x$ evaluates one particle at $x$ and multiplies by the
+square root of the number of particles before evaluation.
+Then, uniformly on products $Q$ of unit cubes,
+\begin{equation}\label{eq:uk}
+ \int_Q\left(\|\nabla_X u_m\|^2+
+ \|\cK_{N-m}^{1/2}u_m\|^2+
+ \left\langle u_m,V_{\rm inc}(X)u_m\right\rangle\right)\dd X
+ \le C_m .
+\end{equation}
+Here $V_{\rm inc}$ is the sum of interactions incident to the marked
+particles. These estimates hold also with $G$ evaluated only on the
+spectators. Moreover
+\[
+ \langle\Phi,\cK_N\Phi\rangle\le D^{-1+o(1)},\qquad
+ \|\cK_N\Phi\|\le D^{o(1)} .
+\]
+\end{lem}
+\begin{proof}
+The count estimate at $p$ of order $D$ in Lemma~\ref{lem:count}
+gives exponentially small tails beyond $CD$, hence bounded moments
+of normalized counts of every fixed order in the weighted law.
+First omit the marks in $G$ and call the resulting multiplier $G_s$.
+The test with $G_s^2\Psi$ times a nonnegative function of the marks
+gives the same subsolution as before, with an extra
+$2\sup\sum_i|\nabla_i\log G_s|^2$ on the right. This follows by
+expanding the spectator kinetic form alone. The omitted ratio is
+uniformly close to one, so heat smoothing proves the asserted bounds
+for both densities. To prove \eqref{eq:uk} apply \eqref{eq:ground} to
+the product of $G$ or $G_s$ and a smooth mark cutoff equal to one
+on $Q$, supported in the double cubes with bounded gradients.
+Separate off $\cK_{N-m}$ and the shift $-mg$. Each term on the
+left is nonnegative and the right side is bounded by the density
+estimate.
+
+The form bound follows from \eqref{eq:ground}. For the strong bound,
+expand $\cK_N(G\Psi)=-\sum_i(\Delta_iG)\Psi-2\sum_i\nabla_iG\cdot\nabla_i\Psi$.
+For the Laplacian term use the second bound of \eqref{eq:tilt} and
+the second moment of the count in the derivative support. For the
+gradient term, the integral of the kinetic energy of marked individual
+particles in this support, summed over particles and weighted by
+$G^2$, is $O(D^{1+o(1)})$ by \eqref{eq:uk} for one mark and the
+product rule. Use Cauchy--Schwarz and the first bound of
+\eqref{eq:tilt}.
+\end{proof}

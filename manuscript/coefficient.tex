@@ -1,0 +1,129 @@
+\section{The logarithmic coefficient}\label{sec:coefficient}
+A final integration by parts reduces the computation to scalar
+Fourier integrals. Put
+\[
+ \cD=-\int_{\Lambda^2}F(x,y,0)\Delta u(x-y)u(x)\dd x\dd y .
+\]
+By symmetry of $F$ and the definition of $T$,
+\begin{equation}\label{eq:J}
+ \mathcal J=2\cD-\cA.
+\end{equation}
+Indeed differentiating $b(x-y)$ gives $\Delta u(x-y)$, and the two
+choices of the undifferentiated $u$ give equal integrals.
+Differentiating $u(x)$ yields the single product
+$b(x-y)\cdot b(x)$ paired with $F$, of integral $\cA$.
+
+We compute the coefficients of $\log D$ in $\cA$ and $\cD$.
+First take the thermodynamic limit. With $p=-q-r$ the integrands
+in variables $q,r$ and measure $\dd q\dd r/(2\pi)^6$ are
+\[
+ \wh F\wh T,\qquad
+ \wh F |q|^2\wh u(q)\wh u(r).
+\]
+For fixed $\eps$ the sums converge to these integrals. One can
+truncate small neighborhoods of the three zero frequencies and
+large frequencies first, use ordinary Riemann convergence, then
+remove the truncations. For large momenta \eqref{eq:sym1} gives
+rapid decay, while the only unbounded low factor is at most
+$C/|r|$. The lattice sum of $1/|r|$ over a ball of radius $\delta$
+omitting zero is $O(\delta^2)$ in normalized measure. All such
+bounds are uniform for $1/2\le\alpha\le2$.
+
+At intermediate frequencies the homogeneous symbols are
+\begin{align}
+ \wh u_C(p)&=-c/|p|^2,\qquad
+ T_C(p,q,r)=\frac{2c^2|q\times r|^2}{3|p|^2|q|^2|r|^2},
+ \qquad F_C=T_C/P_3 .
+ \label{eq:hom}
+\end{align}
+For $T_C$ use $\sum_{\rm cyc}(q\cdot r)|p|^2=-2|q\times r|^2$.
+The coefficients of the logarithm are the integrals of
+$F_C T_C$ and $F_C c^2/|r|^2$ per unit $\dd\log|r|$.
+Here is a justification that includes noncomparable momenta.
+On a shell of largest radius $K$ and smallest radius $L\le K$,
+the absolute contributions are bounded respectively by
+$C_A (L/K)^3d_A(K)$ and $C_A(L/K)d_A(K)$, using frequency volume
+$C K^3 L^3$, \eqref{eq:Gcoef} and
+$|\wh u(r)|\le C/|r|^2$. These bounds extend below unit $L$
+by splitting into smaller annuli. We compare with the homogeneous integrals restricted to
+\[
+ 1\le \max(|p|,|q|,|r|)\le D .
+\]
+The part of the original integrals outside this region costs
+$O(1)$ by the same bounds and the low cutoff. The contribution
+where the smallest radius is below one is also $O(1)$ for both
+the original and homogeneous integrals, after summing $L/K$.
+
+For $1\le L\le K\le D$ the error for either integral on such
+a shell is bounded by
+\[
+ C(L/K)(L^{-2}+\eps K).
+\]
+Indeed on an annulus of radius $B$ in this range,
+\[
+ \wh u-\wh u_C=O\big(B^{-2}(B^{-2}+\eps B)\big)
+\]
+with rescaled derivatives, by \eqref{eq:ideal} and the bound for
+$\wh l$ in Lemma~\ref{lem:symbol}. For comparable frequencies
+one can substitute this bound directly. For $L\ll K$ use the
+difference formula for the two high factors in the proof of
+\eqref{eq:Gcoef}, once for the original symbols and once for their
+differences from the homogeneous symbols. The bound on
+$\wh T-T_C$ is then $C K^{-2}(L^{-2}+\eps K)$.
+Dividing by $P_3$ gives the corresponding bound on $\wh F-F_C$
+above the fixed lower cutoff. Bounded shells at that cutoff cost
+$O(1)$ separately. The errors sum to $O(1)$ since the sum in $L$
+is $O(K^{-1}+\eps K)$.
+
+For every fixed frequency ratio and direction, the homogeneous
+radial integral on the chosen region has logarithmic length exactly
+$\log D$ in $|r|$, because the maximum radius is a fixed multiple
+of $|r|$. The preceding absolute shell bounds also show integrability
+of the ratio integrals. Consequently
+\[
+ \cA=A_0\log D+O(1),\qquad
+ \cD=D_0\log D+O(1).
+\]
+
+For explicit evaluation fix $|r|=1$, set $t=|q|$ and let $x$ be the
+cosine between $q,r$. Write $V=1+t^2+2tx$ and $U=1+t^2+tx$.
+The angular measure including the Fourier normalization is
+$1/(8\pi^4)$ times $\dd x$, and $P_3=2U$. It follows that
+\begin{align*}
+ D_0&=\frac{c^4}{24\pi^4}
+ \int_{-1}^1\int_0^\infty\frac{t^2(1-x^2)}{VU}\dd t\dd x,\\
+ A_0&=\frac{c^4}{36\pi^4}
+ \int_{-1}^1\int_0^\infty\frac{t^2(1-x^2)^2}{V^2U}\dd t\dd x .
+\end{align*}
+By simultaneous reversal of $t,x$ we may integrate over the whole
+$t$-axis and halve. With $a=\sqrt{1-x^2}$ and
+$b_0=\sqrt{1-x^2/4}$, the two inner integrals over $\R$ without
+their angular numerators are
+\[
+ \pi\left(\frac1a-\frac1{2b_0}\right),\qquad
+ \pi\left(\frac{1/b_0-1/a}{x^2}+\frac1{2a^3}\right).
+\]
+For the first use $t^2/(VU)=t(1/U-1/V)/x$ with a symmetric
+cutoff and complete the squares. For the second use
+$t^2/(V^2U)=(1/U-1/V)/x^2-t/(xV^2)$ and the same shift.
+The removable values at $x=0$ follow by continuity. Integration gives
+\begin{equation}\label{eq:AD}
+ D_0=\frac{16\pi}{3}\left(\frac{5\pi}{6}-\sqrt3\right),
+ \qquad A_0=\frac{32\pi}{9}\left(\frac{7\pi}{4}-3\sqrt3\right).
+\end{equation}
+For instance $\int_{-1}^1 a^2/(2b_0)\dd x=\sqrt3-\pi/3$ by
+$x=2\sin\theta$. In the second integral expand $a^4/x^2$
+as $x^{-2}-2+x^2$, use
+$\int_{-1}^1(1/b_0-1/a)x^{-2}\dd x=[(a-b_0)/x]_{-1}^1=-\sqrt3$,
+and integrate the remaining terms by the ordinary sine substitutions.
+
+Combining \eqref{eq:scalar}, \eqref{eq:finishsquare}, \eqref{eq:J}
+and \eqref{eq:AD} gives the coefficient of $\alpha^3\eps^2\log D$
+in the lower bound
+\[
+ 16\pi^2+18A_0-48D_0
+   =-64\pi\left(\frac{4\pi}{3}-\sqrt3\right)=-gW .
+\]
+This proves \eqref{eq:grand} for the smooth potentials and hence,
+by Section~\ref{sec:overview}, the smooth case of
+Theorem~\ref{thm:wu}.

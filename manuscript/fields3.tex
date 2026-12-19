@@ -1,0 +1,71 @@
+\section{The three-particle field and the fourth moment}\label{sec:triple}
+Let $p+q+r=0$ be the momentum variables of a translation invariant
+three-point kernel. We use the Fourier convention in which the inverse
+has two independent frequency sums, each divided by $\cV$. Write
+$P_3=|p|^2+|q|^2+|r|^2$. Let $\theta$ be smooth, zero below a fixed
+large constant and one above twice that constant. Define a real
+symmetric kernel $F$ by
+\begin{equation}\label{eq:F}
+ \wh T(p,q,r)=\tfrac13\sum_{i<j}\wh b(p_i)\cdot\wh b(p_j),
+ \qquad
+ \wh F=\frac{\theta(P_3)}{P_3}\wh T,\qquad
+ (p_1,p_2,p_3)=(p,q,r).
+\end{equation}
+The quotient is zero near zero. Write $G(x,y,t)=\nabla_1F(x,y,t)$
+throughout the rest of the proof.
+
+\subsection{Kernel estimates}
+We record useful precise forms of the multiplier estimates. On a
+piece with dyadic frequencies $(A,J,H)$, maximum $K$, second
+comparable to $K$, and minimum $L$, the kernels $T,F,G$ are sums
+or integrals of translated products of the form
+\begin{equation}\label{eq:packet}
+ H(X)=\int_\Lambda \prod_{i=1}^n\phi_{k_i}(x_i-y)\dd y ,
+\end{equation}
+here with $n=3$ and individual kernels as in Section~\ref{sec:mom}. The
+total absolute coefficients are bounded respectively by
+\begin{equation}\label{eq:Gcoef}
+ C K^{-2},\qquad C K^{-4},\qquad C K^{-3}(A/K),
+\end{equation}
+each retaining $d_b(K)$ for every fixed $b$. For $F,G$ all three
+individual kernels can be taken integrable, with uniform $L^1$
+norm and suprema at most a constant times the cube of their
+frequency scales. These assertions hold for differentiated kernels
+with the additional factor of the frequency in the differentiated
+coordinate.
+
+To see this, if $L\ll K$ and $|r|\sim L$ use
+\[
+ \wh b(p)+\wh b(q)=-\int_0^1 (r\cdot\nabla)\wh b(p+\tau r)\dd\tau.
+\]
+It follows from \eqref{eq:sym1} that the terms containing the low
+frequency have size at most $C K^{-2}L/(1+L)$ and satisfy the
+corresponding differentiated bounds. In the unit ball the factors
+$r_j\wh b_i(r)$ have integrable inverse transforms, by summation of
+their positive order at zero. The pair of high factors is smooth
+there. The comparable case follows directly. More explicitly, use
+the two independent frequencies consisting of one large frequency
+and the smallest one, and smooth cutoffs at their scales. The scaled
+smooth function has an absolutely summable Fourier series on an
+enlarged product of cubes, by integration by parts, with uniform
+coefficient sum. A low symbol just described can be left on its
+own leg before this expansion. Restore a slightly enlarged annular
+projector on each leg. Each Fourier series term translates those
+kernels and gives \eqref{eq:packet}. The all-low part of $T$ is
+simply a product of two low multipliers and a smooth common
+projection, of the form allowed in Section~\ref{sec:mom}.
+For $F$ and $G$, one may take \emph{smooth} low projections with
+arbitrary translations even on the leg with symbol
+$r_j\wh b_i(r)$. If $h$ is its localized inverse transform
+and $\psi$ a smooth ball cutoff equal to one on the Fourier support,
+then $h=(\mathcal F^{-1}\psi)*h$ and $\|h\|_1\le C$. Thus this
+replacement enlarges the absolute coefficient sum by at most a
+constant. We take $\theta$ to vanish whenever two legs
+belong to the fixed low ball.
+The same estimates apply after fixed smooth cutoffs at the
+boundaries of the ranges.
+
+For the marked particle $i$ put
+\[
+ W_i=\int G(x_i,y,t)(\nu_{\neg i}-\alpha\dd y)\Wick2(\dd y\dd t).
+\]

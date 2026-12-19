@@ -1,0 +1,221 @@
+\section{The last two moment estimates}\label{sec:pair}
+We need an additional three-point estimate which has a smaller
+prefactor and a more singular test. It uses the estimates of Lemmas~\ref{lem:tags} and~\ref{lem:separate}.
+
+\begin{lem}\label{lem:epsc3}
+For $A$ sufficiently large,
+\[
+ \eps\sum_{K\ge L}d_A(K)K^{-1}M_3(K,K,L)=\err.
+\]
+\end{lem}
+\begin{proof}
+Apply \eqref{eq:ibp} in a largest leg once as in Section~\ref{sec:step}.
+Bounded scales are already covered by Proposition~\ref{prop:ledger}.
+The new variable at $J\le K$ has weight $\eps/(K^2 J)$ on the
+list $(K,K,L,J)$ before sorting. For $J>K$ it has weight
+$\eps/(K J^2)$ on $(J,J,K,L)$. Both are covered by the second
+sum of \eqref{eq:three-sums}, since $\eps L\le1$ up to the cutoff
+and a drop of a leg only enlarges the available weight.
+
+For $K\le\Th$ the score sum from \eqref{eq:score-est} is at most
+\[
+ C_\delta\eps\sqrt R X^2
+     \sum_{K\le\Th}\sum_{L\le K} K^{-2}(KL)^{3/2}K^\delta
+ \le C_\delta\eps\sqrt R X^2\Th^{1+\delta}.
+\]
+For $K>\Th$, $L\le\Th$ it is bounded by
+$C_\delta\eps^{3/2}\sqrt R
+\sum_{K>\Th}d_A(K)K^{-1/2+\delta}(1+\log K)$.
+In both estimates use $\sqrt R\le\sqrt{\log D}\,\cR$ and
+\eqref{eq:errtools}. For $K\ge L>\Th$ the score bound in
+\eqref{eq:score-est} incurs no allowance. Summing first in $L$,
+the bound at $K$ is $C\eps^2\sqrt R\,K d_A(K)$. Up to $K=D^{2/3}$
+this is summable with total $O(\eps\cR)$. Beyond $D^{2/3}$ write
+$s_i=r_i+3W_i$. The $r_i$ contribution has total bound
+$C\eps^2\sqrt{R_*}\sum_K Kd_A(K)\le C\eps\cR$.
+
+\paragraph{High-frequency contribution of $W_i$.}
+To treat this term, take a dyadic piece of $G(x,u,v)$ with maximum
+frequency $J$, minimum $I$, frequency $A_1$ at $x$ and smaller
+unmarked frequency $B_1$ at $u$ or $v$. With $x$ fixed, its integral
+in absolute value in the two other positions is bounded by
+$C d_A(J)J^{-3}(A_1/J)$. A supremum in one or both of these positions
+adds a factor at most $C J^3$ or $C J^3 B_1^3$, respectively,
+by \eqref{eq:Gcoef}. The corresponding estimates for the test in
+$S_3$ are $C/K$ and extra factors $C K^3$ or $C K^3L^3$.
+These bounds follow by taking the indicated suprema before
+integrating over the common center. All kernels here are integrable.
+
+In the product at the marked particle the two other labels of
+$W_i$ may share zero, one or two labels with the two other slots
+of the test. Every coincidence supplies a factor $\eps$.
+Use $p_m\le C_m$ after expanding the centered factors. With no
+coincidences the product costs $C/K$ after summing $J,I$, and
+with one coincidence it costs at most
+$C\eps K^{-1}(1+\log D)^2$ by taking one extra supremum on the
+$G$ side. Multiplying by $\eps d_A(K)/K$ and summing over $L\le K$
+and $K>D^{2/3}$ gives $O(\eps^2)$.
+
+With two coincidences take the better of the two supremum
+estimates. Including the original weight, the bound for fixed $K$
+is at most
+\[
+ \frac{C\eps^3 d_A(K)}{K^2}
+ \sum_{J,I\le J,\,L\le K}
+ J^{-3}\frac{A_1}{J}\min(K^3L^3,J^3 B_1^3).
+\]
+Here $J$ ranges over all scales and the assignment of the three
+input scales has bounded multiplicity. The sum is at most $C K^3$.
+In fact bound the minimum by the product of its arguments raised to
+$\theta$ and $1-\theta$. The $L$ sum gives $C K^{6\theta}$ with
+the other $K$ factors inside the minimum included. The $I$ sum gives
+$C J^{6(1-\theta)}$ before the factor $J^{-3}$, since either
+$B_1\asymp I$ or $A_1\asymp I$. Take $\theta=1/4$ for $J\le K$
+and $\theta=3/4$ for $J>K$. Both geometric sums have the stated
+bound. Finally $\eps^3\sum_K Kd_A(K)=O(\eps^2)$. This proves the
+required estimate on the score.
+
+\paragraph{Interaction with a marked label.}
+It remains to bound the last line of \eqref{eq:ibp}. If the
+interacting second leg has scale $L$, its total kernel mass with
+the prefactors is at most $C\eps^2(L/K)^2$ by
+\eqref{eq:oldcost}. The remaining $K$ leg gives the uniform
+factor $C(K^{-1/2}+\eps K)$ by \eqref{eq:high-tag}, since the
+interaction involves only the other two variables. Its integral
+against $z$ at high frequency has no Lebesgue contribution.
+This sum is $O(\eps^2)$.
+
+If the interacting leg has scale $K$, the corresponding mass is
+$C\eps^2$ and the remaining $L$ leg is centered. For $L>1$ apply
+\eqref{eq:sepann}. To integrate its contact factor, suppressing the
+center translation and writing $\phi_K'$ for the second kernel,
+put
+\[
+ U_K(r)=\frac1K\int |G_{\phi_K}(x)|\,|\phi_K'(x-r)|\dd x .
+\]
+Then $\|U_K\|_1\le C K^{-2}$ and $\|U_K\|_\infty\le C K$.
+Using $|b(r)|\le C\dist(r,0)^{-2}$ gives
+\begin{equation}\label{eq:contactnorm}
+ \int U_K |b|\le C,\qquad
+ \int U_K(r)|b(r)|h_\eps(\dist(r,0))^{1/2}\dd r
+     \le C(\eps K)^{1/2}.
+\end{equation}
+Indeed split at radius $1/K$, using the supremum inside, and use
+$h_\eps(d)\le\eps/d$. The pointwise bound for $b$ follows from
+\eqref{eq:u} and Remark~\ref{rem:period}. After summation in $L$
+the cost at $K$ is at most
+$C\eps^2 d_A(K)(X^{1/8}+(\eps K)^{1/2}+\eps K)$. Its sum belongs
+to $\err$ by \eqref{eq:errtools}.
+
+We detail the remaining case $L=1$ since the low kernel may be
+nonintegrable uniformly in the torus size. Divide the pair kernel
+$G_{\phi_K}(x)\phi_K'(y)b(x-y)$ by $K$, where $\phi_K'$ denotes
+the other kernel, and use the common center for both factors.
+After antisymmetrization when the field frequency is large, the
+absolute pair count of this normalized kernel, averaged in the
+center at scale one, has $L^2$ norm at most
+\begin{equation}\label{eq:tagpair}
+ C(1+\eps K^{3/2}).
+\end{equation}
+Indeed for field frequencies $S\lesssim K$ use the product of
+the two $K$ envelopes with coefficient $C(S/K)^2$ and apply
+\eqref{eq:fast} or \eqref{eq:rawfast} when $K\le\Th$.
+For $S\gg K$ use the antisymmetric difference as in
+\eqref{eq:oldcost}. The bound is a sum of envelopes
+$a_K(x)a_S(x-y)$ and the interchanged ones, with translated
+centers and coefficient $C(K/S)^2$. This follows by taking one
+derivative of the $K$ factors and integrating along the segment,
+absorbing tails in the Schwartz decay at $S$. After unit averaging,
+\eqref{eq:joined} gives $C(1+\eps S^{3/2})$, since the convolution
+of the unit envelope with $a_K$ has bounded mass and supremum.
+The geometric sum proves \eqref{eq:tagpair}.
+The remaining centered field has $L^2$ norm $O(X)$ and can be
+integrated against this averaged density by the second counting rule.
+Deletion of the two labels costs $O(\eps)$ by the bounded low kernel.
+Consequently the sum here costs at most
+\[
+ C\eps^2\big(\eps\log D+X\log D+X/\sqrt\eps\big)=\err.
+\]
+Here $\eps^2 X/\sqrt\eps\le X^4$ and the logarithm is allowed
+by \eqref{eq:errtools}. This proves the lemma.
+\end{proof}
+
+We describe the test class for the two-point calculation. A
+translation invariant two-point test $H(x-y)$ is said here to
+have the bounds of order $-1$ if on each high annulus $K$ its
+projected kernel has deterministic $L^1$ norm at most $C_A d_A(K)/K$
+and at low frequency its multiplier is bounded. Fixed enlargements
+of the projecting annuli are understood. In particular
+$|\wh H(p)|\le C/(1+|p|)$ away from zero. No regularity at zero
+is needed for the two-point low piece.
+
+\begin{lem}\label{lem:pair}
+For real even tests with these bounds,
+\begin{equation}\label{eq:pairreplacement}
+ \eps C_2[H]=2\eps^2\alpha^2
+   \pv\sum_{p\ne0}\wh H(p)\wh u(p)+\err.
+\end{equation}
+The sum of $\eps K^{-1}d_A(K) M_2(K,K)$ is bounded by
+$C\eps^2(1+\log D)$ plus an error in $\err$. If for $1<K\le D$
+the $L^1$ annular bounds improve to
+$C K^{-1}(K^{-\tau}+(\eps K)^\tau)$ with $\tau>0$, the left side of
+\eqref{eq:pairreplacement} is $\err$.
+\end{lem}
+\begin{proof}
+At low frequency, replace the factorial product by the ordinary
+one at cost $O(\eps)$ before the prefactor. Parseval and
+Proposition~\ref{prop:four} give $C X^2$ there, valid for any
+bounded symbol on the low ball. The low part of the sum in
+\eqref{eq:pairreplacement} is bounded because
+$\wh u=O(1/|p|)$ near zero.
+
+For a high piece $H_K$ use $G_{H_K}(x-y)$ in \eqref{eq:ibp}.
+The inversion is exact. This test can also be treated as
+\eqref{eq:packet} with coefficient $C d_A(K)/K$ by inserting an
+enlarged annular projector in the second variable. The score bound
+after summation, allowing a small fixed $\delta>0$, is at most
+\[
+ C\eps\sqrt R\left(X\sum_{K\le\Th}K^{-1/2+\delta}
+       +\sqrt\eps\sum_{K>\Th}d_A(K)K^{-1/2+\delta}\right)=\err .
+\]
+Here $\sqrt R\,X\le\cR$ and $\sqrt{\eps R}\le C\cR$.
+The new-variable weights $\eps/(K^2 J)$ for $J\le K$ and
+$\eps/(KJ^2)$ for $J>K$ are bounded by the weights of
+Lemma~\ref{lem:epsc3}, with summable slack if a leg drops.
+
+In the interaction with the second label the expression is
+\[
+ 2\eps^2\int G_{H_K}(r)\cdot b(r)\,p_2(r,0)\dd r .
+\]
+Its kernel without $2\eps^2$ has bounded $L^1$ norm. Indeed
+$\|G_{H_K}\|_1\le C/K^2$ and $\|G_{H_K}\|_\infty\le C K$,
+both retaining $d_A(K)$. Thus \eqref{eq:contactnorm} applies with
+$U_K=|G_{H_K}|$. By \eqref{eq:sep}, replacing $p_2$ by $\alpha^2$
+costs at most
+\[
+ C\eps^2\sum_{K>1}d_A(K)(X^{1/4}+(\eps K)^{1/2})\in\err .
+\]
+Parseval now gives the right side of
+\eqref{eq:pairreplacement} with $\wh u/(1-2\alpha\wh u)$ instead
+of $\wh u$. The change costs $O(\eps^2)$ since their difference
+on high annuli is $O(K^{-4})$.
+
+These estimates apply separately in absolute value on each annulus,
+uniformly in the translated tests. For a two-factor packet the
+resulting convolution in the relative position has bounded $L^1$
+norm on a high annulus and bounded symbol on the low ball.
+The centered two-point density is real and even. Thus one can
+take the even part of the test and treat its real and imaginary
+parts separately with the same bounds. Choose one such packet
+within any prescribed tolerance of the supremum at each scale
+and sum the estimates with weights $\eps d_A(K)/K$.
+This gives the asserted sum bound for $M_2$.
+The leading Fourier sum has bounded
+size per dyadic annulus, and is absolutely summable over the annuli under the extra hypothesis. This proves the last claim.
+\end{proof}
+
+By Lemma~\ref{lem:symbol}, applied with $H=P/\eps$ and the constant
+mode treated as in Remark~\ref{rem:period}, we conclude that
+\begin{equation}\label{eq:Pdrop}
+ C_2[P]=\err.
+\end{equation}

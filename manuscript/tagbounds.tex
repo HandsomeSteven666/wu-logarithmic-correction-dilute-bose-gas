@@ -1,0 +1,73 @@
+\subsection{Pointwise estimates away from a collision}
+Put $h_\eps(d)=\eps/(\eps+d)$ and use $d_{ij}$ for the torus
+distance between positions $i,j$.
+\begin{lem}\label{lem:separate}
+For $m=2,3$ we have
+\begin{equation}\label{eq:sep}
+ |p_m(x_1,\ldots,x_m)-\alpha^m|\le
+ C\left(X^{1/4}+\sum_{i<j}h_\eps(d_{ij})\right).
+\end{equation}
+In particular for a translated annular kernel $\phi_L$ with $L>1$,
+\begin{align}
+ \left|\int \phi_L(t)p_3(x,y,t)\dd t\right|
+ \le C\left[L^{-1/4}\big(X^{1/8}+h_\eps(\dist(x,y))^{1/2}\big)
+            +\eps L\right].
+ \label{eq:sepann}
+\end{align}
+\end{lem}
+\begin{proof}
+Let $\psi$ be a nonnegative Schwartz function of integral one
+with compactly supported Fourier transform, for instance the
+normalized square of a real band-limited Schwartz function.
+Average the $m$ positions separately against translates
+of the periodization of $B^3\psi(B\,\cdot)$ with
+$B=X^{-1/2}\in[1,D^{1/4}]$. Changing one coordinate at a time and
+using \eqref{eq:mod} costs a total of at most
+\[
+ C\left(B^{-1/2}+\eps B+\sum_{i<j}h_\eps(d_{ij})\right).
+\]
+Indeed a contact factor with at least one position averaged is at
+most $C\eps B$ after averaging, by splitting at distance $1/B$.
+For displacements beyond distance one use boundedness.
+
+The averaged factorial density differs from the expectation of the
+ordinary product of the $m$ smoothed empirical densities by at most
+$C\eps B^3$. To see this, sum over possible coincident pairs,
+bounding one of the two kernels by its supremum. The remaining
+ordinary products have bounded expectations by \eqref{eq:ball}.
+Each smoothed density differs from $\alpha$ by at most
+$C X B^{3/2}$ in $L^4(\PP)$, so the ordinary product has expectation
+$\alpha^m+O(XB^{3/2})$ by H\"older. Since $\eps\le X^2$ this
+proves \eqref{eq:sep}.
+
+Subtracting $\alpha^3$ against $\phi_L$ gives an upper bound
+$C(X^{1/4}+h_\eps(\dist(x,y))+\eps L)$ by \eqref{eq:sep}.
+Take its minimum with \eqref{eq:high-tag}, keeping the common
+$\eps L$ and bounding the remaining minimum by the geometric mean.
+This proves \eqref{eq:sepann}.
+\end{proof}
+
+\subsection{Error convention}
+Fix $\beta=10^{-5}$ and define
+\begin{equation}\label{eq:budget}
+ \cR=\eps+\sqrt{R_*}
+       +\big((\log D)^{-1/2}+X^\beta\big)\sqrt R .
+\end{equation}
+An error will be denoted by $\err$ if for each $\eta>0$ and all
+sufficiently large $D$ it satisfies
+\begin{equation}\label{eq:small}
+ |\err|\le C_\eta\eps^2+\eta\cR^2 .
+\end{equation}
+Different occurrences of the symbol may denote different errors.
+We will show, after estimating the square of $W_i$, that
+$\cR^2\le C(\eps^2+R_*)$. The definition \eqref{eq:budget}
+allows use of $R$ with a small explicit prefactor until then.
+In particular
+\begin{equation}\label{eq:errtools}
+ X^2\le C\cR,\qquad X^4,\ \eps\cR,\
+ X^2\cR,\ \eps^2 X^\tau(1+\log D)^j\ \text{belong to }\err
+\end{equation}
+for every fixed $\tau>0$ and $j<\infty$. The first three errors
+follow from \eqref{eq:X} and Young's inequality. For the last, take
+$0<\tau\le4$ by decreasing it as needed. Then
+$\eps^2 X^\tau\le\eps^{\tau/2}X^4$ by $X\ge\sqrt\eps$.

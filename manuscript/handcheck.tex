@@ -1,0 +1,155 @@
+\section{Verification of the vertex inequalities by hand}\label{sec:hand}
+We prove the inequalities used in Section~\ref{sec:ledger} directly.
+At a vertex, write $q,m,z_0$ for the numbers of entries
+of value $3,1,0$, counting both $1_-$ and $1_+$ towards $m$.
+The list length is $n=q+m+z_0$. The top two symbols agree, hence
+$q\ne1$ and, if $q=0$, $m\ne1$. In this appendix $k,t,j$ are
+\emph{exponents}, with $k$ the largest exponent of the input list.
+Let $w$ be the accumulated cost before termination and before
+subtracting the reserves. The total reserve is at most
+\[
+ 2(5+6+7+8+3)/128<1/2,
+\]
+including the three field scales. We prove that after adding the
+termination cost the result is either at least $6.5$, or at least
+$6$ with every reserve zero. We allow the path to continue through
+lists consisting entirely of zeros, as can happen on passing to
+a vertex.
+
+\paragraph{An invariant.}
+Define the nonnegative integer
+\[
+ E=w-\sum_i a_i=w-3q-m .
+\]
+Initially $E$ equals $2k-a_3$, $0$ or $k-a_3+2a_4-a_5$ for the
+three starting lists. Denote the outputs of the two triangle rules
+by $x,y$, assigning the value zero to an absent output in sums.
+The increments of $E$ on insertion and on interaction with an
+existing label, respectively, are
+\begin{align*}
+ \Delta E_{\rm new}&=k+\max(k,t)-x,\\
+ \Delta E_{\rm old}&=3+k-2\min(t,j)
+                 +\max(k,t)-x+\max(j,t)-y .
+\end{align*}
+These follow by subtracting the change in the sum of the entries
+from the operation costs. They are nonnegative. Any shortening of
+a list contributes at least three to $E$. Indeed, an absent entry
+requires equality with $t$ and then the corresponding maximum pays
+$t$. In particular $E\ge3$ at length two. Both operation costs
+before subtracting reserves are themselves nonnegative.
+
+An insertion preserving $E$ starts at $k=0$ and appends two
+entries of value $t$ in place of one zero. An old-label operation
+preserving $E$ requires $k=j=t=x=y=3$. Thus a path with $E=0$
+either has its original list of positive values or obtains them
+in a single insertion from an all-zero list. Once positive values
+occur on such a path, no further change of values is possible.
+
+\paragraph{Zero lists and empty lists.}
+Returning to a nonempty all-zero list from positive values requires
+an old-label operation removing the last two positive values.
+For $k=1$ it costs at least two on top of $w\ge2$. For $k=3$
+one already has $w\ge6$. Thus at an all-zero list with $w\le3$
+there have only been zeros, including the field scales.
+At length at least four both the score and the final estimate
+add six. At length three the score adds six, and a final or low
+stop adds $4.5$. The latter stop at length three is used only
+after an operation, so some old-label operation was required and
+$w\ge3$. At length two the smaller addition is three and $w\ge3$.
+An empty list comes from length two with $k=j=t$ and both entries
+absent, increasing $E$ by $3+k$. This gives at least six, with
+equality only along a path of zeros.
+
+\paragraph{Score at a positive maximum.}
+For $q\ge2$ the total including the score is
+$9+m+E-\one_{h=n}\ge8$. If $q=0$, $m\ge2$, the score adds at
+least three, and at least four when $z_0>0$. For $z_0=0$ this
+suffices since $E\ge3$ at length two and $E\ge1$ for a positive
+list at length three. The latter follows from the initial costs
+and the characterization of $E=0$. When $z_0>0$ the only case
+below $6.5$ requires $m=2$, $E=0$ and a score cost of four.
+Both positive symbols must then be $1_+$, since for $h=0$ a
+zero earns at least $1.5$ on top of three. The characterization
+of $E=0$ gives zero reserve throughout.
+
+\paragraph{Final estimate with $q\ge2$.}
+If $h\ge4$ the accumulated cost is already at least eight.
+Otherwise $2\le q\le h\le3$. Let $s=q+m-h$ count the slow
+ones and $r$ be the number selected in \eqref{eq:fastend}.
+The total cost is
+\begin{equation}\label{eq:vertexterminal}
+ 3q+m+E+\tfrac32\min(r,z_0)
+      -\tfrac{3r}{4}(2q-3+\one_{s>0}) .
+\end{equation}
+Indeed there are $q-1$ threes among the fast entries other
+than the first. If $r>0$, the largest slow entry is one exactly
+when $s>0$.
+
+For $q=2$ and $s=0$ the total is $6+m+E+3r/4$.
+If $m=r=0$ the length is two and $E\ge3$.
+For $q=2$ and $s>0$ the total is
+$6+m+E-3(r-z_0)_+/2$. Here
+$m-3(r-z_0)_+/2\ge-1/2$. For $r\le1$ use $m\ge1$.
+For $r\ge2$ the selection table gives $r\le s+z_0-1$ and
+$r\le3$. Thus $E\ge1$ suffices. If $E=0$, the only possibility
+with two threes and a slow one is a starting list of length
+four, unchanged. In this case either $r=0$ or $r=1$. In the
+latter case $z_0=0$ requires $m=2$. The total is at least $6.5$.
+
+For $q=3$ we have $h=3$ and $r\le2$. If $s=0$, the total is
+at least $9-3r/4$. If $s>0$ and $r\le1$ it is at least seven.
+For $s>0$ and $r=2$ one has $n\ge6$, $s+z_0\ge3$ and $m=s$.
+The total is at least $3+E+s+3\min(2,z_0)/2\ge6+E$.
+Here $E=0$ is impossible since a path preserving zero excess
+cannot have three threes at length six or more.
+
+\paragraph{Final estimate with $q=0$, $m\ge2$.}
+There is no loss in \eqref{eq:fastend} since the largest
+exponent is one. Each selected zero adds $1.5$.
+The minimum numbers of selected zeros read directly from
+\eqref{eq:slowend} and the selection table are
+\[
+\begin{array}{c|ccccc}
+ & n=2& n=3& n=4& n=5& n\ge6\\ \hline
+ m=2&0&1&1&2&3\\
+ m=3&-&0&0&1&2
+\end{array}
+\]
+We consider the full three operations here. If the path ever
+contained threes, their last removal adds at least four to $E$
+since two threes become entries at most one. If equality holds
+in $E\ge4$, neither entry was absent and no other operation
+shortened the list. Thus $n\ge3$ in the equality case and the
+displayed table suffices.
+
+We may therefore suppose all exponents are at most one. Each
+old-label operation adds at least two to $E$, at least three
+if it shortens the list. With two or more such operations the
+above table suffices, using $E\ge5$ if $n=2$.
+
+With one old-label operation the final length is at least three.
+If $E=2$ the old-label operation preserves the two ones it acts
+on, and both insertions start from zero lists. Hence $m=2$ and
+$n\ge5$, which suffices. If $E\ge3$, the only case to exclude
+is $E=3$, $m=3$, $n\le4$. The old-label operation must then
+shorten the list, so both insertions start from zero lists.
+If the old-label operation comes last it acts on a list with
+at most two ones and, since it shortens the list, cannot increase
+their number. If an insertion comes last it produces at most
+two ones. This excludes the case.
+
+With three insertions $n\ge6$. If the initial list is positive
+at its maximum, every insertion adds at least one to $E$,
+since an insertion preserves at least one previous maximum
+or creates a larger one. The table suffices. Starting from
+zeros, the first positive insertion creates two ones. Every later
+insertion adds at most one more, and costs at least one in $E$.
+Thus for $m=2$ or $3$ the table again suffices. For $m=4$ we
+have $E\ge2$. Equality in the bound of six requires $E=2$ and
+no selected zero, hence all four ones are fast. No slow one
+could have occurred earlier. While a fast one is present, a
+slow one cannot be removed by an insertion at the largest
+symbol, and the first creation of fast ones from a positive
+all-slow list would leave a slow one in place. Each inserted
+field scale also remains as one output at its creation. Thus
+all reserves vanish. This proves the vertex inequalities.

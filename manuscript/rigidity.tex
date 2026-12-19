@@ -1,0 +1,339 @@
+\section{Local rigidity and separated marks}\label{sec:rigid}
+\begin{prop}\label{prop:conc}
+For every real $h\in C_c^\infty(\R^3)$, $\eta>0$ and $b<\infty$,
+\begin{equation}\label{eq:conc}
+ \PP\left(\left|\nu(h)-\int h\right|>\eta\right)
+        =O_{h,\eta,b}(D^{-b}).
+\end{equation}
+In particular $\alpha\to1$. The same probability estimate holds for
+$|z(h)|>\eta$ with $h$ in any fixed translated Schwartz family with
+uniform Schwartz bounds.
+\end{prop}
+\begin{proof}
+We first make the reduction to a deterministic local limit. Smooth
+squares of compactly supported real functions span $C_c^\infty$ by
+polarization with a cutoff. They satisfy the derivative condition on
+$h$ in Section~\ref{sec:local}. If \eqref{eq:conc} fails, we may take
+one such statistic and a sequence of events of probability at least
+$D^{-p}$ on which it stays separated from its proposed value. Choose
+a countable family of smooth squares determining vague convergence
+on locally bounded sets, starting with this statistic and including
+majorants of the unit lattice cubes. For fixed $j$, restrict the
+first $j$ statistics to fixed bounded ranges using the exponential
+tails in Lemma~\ref{lem:count}. Partition the ranges into intervals
+of length at most $1/j$. Some joint cell intersected with the event
+has probability at least $c_j D^{-p}$. Choose a product weight equal
+to one in this cell, whose log is a sum of smooth cutoffs taking
+values between $0$ and $-(p+3)\log D$, equal to the latter outside
+the enlarged individual intervals of length $3/j$. For each fixed
+$j$ all the bounds in \eqref{eq:tilt} hold with at most powers of
+$\log D$ times constants depending on $j$. In particular the sum
+of gradient squares is bounded using
+$\sum_i|\nabla_i\nu(h)|^2\le C_h\eps\nu(h)$ where the cutoff varies.
+Taking $j\to\infty$ sufficiently slowly and passing to a subsequence
+gives weights as in Lemma~\ref{lem:tilt}. The normalized law has a
+deterministic vague limit in probability with the first statistic
+still separated. The uniform local moment bounds also give convergence
+of each fixed test in all finite moments. The mean density bound
+identifies the limiting measure as $q(x)\dd x$, $0\le q\le C$.
+
+\subsection*{One-body equation}
+Write $\Gamma_D(x,y)=\langle u_1(y),u_1(x)\rangle$. After restriction
+by smooth compact cutoffs the positive operators $\Gamma_D$ have
+uniform trace and kinetic trace by \eqref{eq:uk}. They are compact
+in trace norm along a subsequence. Indeed, in a larger cube the mass
+outside the first $l$ Dirichlet eigenfunctions tends uniformly to zero
+by the kinetic trace bound, and the off-diagonal blocks are controlled
+by Cauchy--Schwarz. Use nested cutoffs and call the limit $\Gamma$.
+It has nonnegative entries a.e., is positive semidefinite, is bounded
+by a uniform constant and has local trace density $q$. We also have,
+in the sense of weak convergence against compact continuous tests,
+\begin{equation}\label{eq:factor}
+ \langle u_2(y,t),u_2(x,t)\rangle
+       \longrightarrow \Gamma(x,y)q(t).
+\end{equation}
+For tensor product tests the integral in $t$ against a function
+$l(t)$ equals $\langle u_1(y),\nu_{\rm rem}(l)u_1(x)\rangle$.
+Here the multiplier
+counts only the $N-1$ remaining particles, with weight $\eps$.
+For any compact set $B$ we have
+\begin{align*}
+ \int_B\|(\nu_{\rm rem}(l)-q(l))u_1(x)\|^2\dd x
+ &\le 2\int\nu(B)\bigl(|\nu(l)-q(l)|^2+\eps^2\|l\|_\infty^2\bigr)
+             |\Phi|^2\\
+ &=o(1),
+\end{align*}
+where $q(l)=\int ql$ and the right side integrates all configurations.
+This uses the moment convergence just proved. Cauchy--Schwarz
+therefore gives \eqref{eq:factor} on tensors, and the uniform
+density bound extends this to all the indicated tests.
+
+Let $a(h)=\int h(x)a_x\dd x$ with $h$ real smooth of compact support
+and let $A=\eps a^*(h)a(h)$. We use $\cK$ for the direct sum of the
+shifted Hamiltonians. The following estimates justify taking a
+commutator in an approximate ground vector. We first show that
+\[
+ \|A^2\Phi\|\le C_h,\qquad
+ \left|\langle\Phi,[A,[\cK,A]]\Phi\rangle\right|\le C_h.
+\]
+The first follows from the fourth moment of a normalized count on
+the support. For the second write $P=|h\rangle\langle h|$. The
+kinetic commutator on one particle is a sum of rank-one operators
+with entries $h,-\Delta h$. The interaction commutator on a pair
+is a sum of products with one $v_\eps$ and two factors selected from
+$P_1,P_2$. Each has expectation after summing pairs bounded by
+$C_h\eps^{-2}\int v_\eps=O_h(\eps^{-1})$ before the prefactor
+$\eps^2$. This follows by bounding each two-body kernel entry by its
+two diagonal bounds via Cauchy--Schwarz. In each product one variable
+is constrained to the support of $h$ and the other is either smeared
+there or integrated against the potential. Thus
+\[
+ \|\cK^{1/2}A\Phi\|^2
+ =\Rea\langle A^2\Phi,\cK\Phi\rangle
+       +\tfrac12\langle\Phi,[A,[\cK,A]]\Phi\rangle
+ \le D^{o(1)} .
+\]
+Lemma~\ref{lem:tilt} implies $\langle A\Phi,\cK\Phi\rangle=o(1)$.
+Positivity applied to $a(h)\Phi$ and $a^*(h)\Phi$ now gives
+\begin{equation}\label{eq:comm}
+ \eps\Rea\langle a(h)\Phi,[\cK,a(h)]\Phi\rangle=o(1).
+\end{equation}
+In detail, put $B=a(h)$ or $a^*(h)$ and write
+\[
+ D(B)=\eps\Rea\langle B\Phi,[\cK,B]\Phi\rangle
+    =\eps\|\cK^{1/2}B\Phi\|^2-\eps\Rea\langle B^*B\Phi,\cK\Phi\rangle.
+\]
+Here $\eps B^*B$ is either $A$ or $A+\eps\|h\|^2$. Both $D(B)$
+are therefore bounded below by $-o(1)$. Their sum equals $\eps$
+times the expectation of $[a(h),[\cK,a^*(h)]]$, which is
+\begin{align*}
+ &\eps\langle h,(-\Delta-g)h\rangle\\
+ &\quad+\iint v_\eps(x-y)
+  \big(h(x)^2\Gamma_D(y,y)+h(x)h(y)\Gamma_D(x,y)\big)\dd x\dd y .
+\end{align*}
+This follows by commuting once with each creation or annihilation
+operator in the pair interaction. It is $O_h(\eps)$ by the one-body
+bound and $\int v_\eps=O(\eps)$, proving \eqref{eq:comm}.
+
+We give the contact calculation for \eqref{eq:comm}. The interaction
+part, with a minus sign removed, is
+\begin{equation}\label{eq:contact}
+ \eps^{-1}\int h(x)v_\eps(x-t)
+          \langle U(t),u_2(x,t)\rangle\dd x\dd t,\qquad
+ U(t)=\int h(y)u_2(y,t)\dd y.
+\end{equation}
+Both two-body vectors can be taken with $G_s$ omitting their two
+marks, with an $o(1)$ error by the uniform ratio and density bound.
+Use this convention until the end of the calculation. Take a radial
+cutoff $\chi$ equal to one on the unit ball and zero outside the
+double ball. Write $w=(1-f(\cdot/\eps))\chi(\cdot/r)$ for
+$\eps\ll r<1/4$. Then
+\[
+ (-2\Delta+v_\eps)w=v_\eps-\eps g b_r,\quad
+ b_r(x)=r^{-3}b_1(x/r),\quad
+ \supp b_1\subset\{1\le |x|\le2\},\quad\int b_1=1.
+\]
+Indeed the cutoff acts on the exact tail $\eps/|x|$, and integrating
+the equation gives the mass. Further,
+\[
+ \|w\|_1\le C\eps r^2,\quad\|w\|_2\le C\eps\sqrt r,\quad
+ \|\nabla w\|_1\le C\eps r .
+\]
+
+Test the two-mark equation against $w(x-t)h(x)U(t)$. Its operator is
+$-\Delta_x-\Delta_t+v_\eps(x-t)+\cK_{N-2}-2g+J$,
+where $J$ comprises interactions between marks and spectators.
+With $G_s$ present, the extra right side is the commutator of the
+spectator kinetic energy with $G_s$ applied to the unweighted
+two-mark vector. The result of the test is that replacing $v_\eps$
+in \eqref{eq:contact} by $\eps g b_r$ costs at most
+$C_h\sqrt r+o(1)$. Here are details of all error estimates, before
+division by $\eps$.
+\begin{itemize}
+\item For the marked gradients, with $u=u_2$ and $H=h(x)U(t)$,
+the terms left after moving the Laplacian onto $w$ are the pairings
+of $\nabla H$ with $w\nabla u-u\nabla w$. The first costs
+$C\|w\|_2$ by Cauchy--Schwarz and \eqref{eq:uk}, integrating $x$
+at fixed $t$ for the factor with $\nabla H$. The second costs
+$C\|\nabla w\|_1$ by the pointwise norm bound on $u$ and the local
+$L^2$ bound for $\nabla U$.
+\item For $\cK_{N-2}$ take its square root on both sides and use
+\eqref{eq:uk}, at cost $C\|w\|_2$. The shift and $J$ cost
+$C\|w\|_1$. For $J$, one extra marked spectator gives the uniform
+bound $C\eps^{-1}\int v_\eps$ for the absolute value of the
+matrix entry between the two slices. The same argument works with
+the omitted marks by the uniform ratio.
+\item For the commutator it is important to use the \emph{excess}
+spectator energy. Let $\psi_0>0$ be the spectator ground state and set
+$\mathcal D_s=\nabla_s-\nabla_s\log\psi_0$, with all spectator
+coordinates included in $\nabla_s$. The ground-state identity in this
+sector gives
+\[
+ \|\mathcal D_s a\|^2
+ =\langle a,(\cK_{N-2}-\inf\operatorname{spec}\cK_{N-2})a\rangle
+ \le\|\cK_{N-2}^{1/2}a\|^2 .
+\]
+Writing $B=\nabla_s\log G_s$, the pairing of $H$ with
+$[\cK_{N-2},G_s](u/G_s)$ is the integral over spectators of
+\[
+ B\cdot(u\mathcal D_s H-H\mathcal D_s u)+|B|^2Hu .
+\]
+Indeed, the two terms containing the logarithmic derivative of
+$\psi_0$ cancel identically in the form difference.
+By \eqref{eq:uk} the local integrated squared norms of
+$\mathcal D_s u$ and $\mathcal D_s U$ are bounded. Use
+$\sup|B|\le D^{-1/2+o(1)}$ and pair with $w$ as in the first item,
+at cost $C\|w\|_2D^{-1/2+o(1)}+C\|w\|_1D^{-1+o(1)}$.
+\end{itemize}
+All these estimates are for compact sets fixed independently of
+$r$, since $x$ is restricted by $h$ and $|x-t|\le2r$.
+We can restore both marks in the weight and apply \eqref{eq:factor}
+at fixed $r$. Letting $r\downarrow0$ gives the contact limit
+$g\int h(x)h(y)\Gamma(x,y)q(x)\dd x\dd y$.
+This uses convergence in local $L^1$ of the smooth approximate
+identity applied to the bounded function $q$. Including the
+one-body part of \eqref{eq:comm}, we thus obtain
+\[
+ \iint h(y)\Gamma(x,y)
+ \left[-\Delta h(x)+g(q(x)-1)h(x)\right]\dd x\dd y=0 .
+\]
+Polarization in $h$ and symmetry of $\Gamma$ give, distributionally,
+\begin{equation}\label{eq:limit}
+ (-\Delta_x-\Delta_y+g(q(x)+q(y)-2))\Gamma(x,y)=0 .
+\end{equation}
+
+\subsection*{Rigidity of the limit}
+Local elliptic estimates in six dimensions give $\Gamma\in
+W^{2,p}_{\rm loc}$ for every finite $p$, with uniform bounds on unit
+balls. Its continuous diagonal is the trace density $q$ (use, for
+example, projection onto piecewise constants and continuity). Thus
+elliptic bootstrap gives smoothness with uniform local bounds on all
+derivatives. Moreover $\Gamma$ is not zero. Adding one distinguished
+particle in a test state $h$ to $\Phi$ and using $\cK_{N+1}\ge0$
+would otherwise give $-\Delta-g\ge0$ on $\R^3$, since the product
+trial has limiting potential $(\int v)q$ and the original excess
+energy is $o(1)$.
+
+Represent the positive kernel as $\Gamma(x,y)=\langle b(x),b(y)\rangle$
+in a real Hilbert space by completing the span of its formal point
+vectors modulo the null space. The smooth kernel permits differentiation
+of these vectors by the difference quotient criterion for a Cauchy
+sequence in norm. Put $T(x)=\|\nabla b(x)\|^2$. On the diagonal,
+\[
+ \Delta q=2g(q-1)q+2T.
+\]
+Taking a sequence of translates approaching the supremum and using
+local compactness gives $q\le1$ by the maximum principle.
+Set $U_0=g(1-q)\ge0$. Then $0\le\Gamma\le1$ and
+$-\Delta_{\R^6}\Gamma=(U_0(x)+U_0(y))\Gamma$. The strong minimum
+principle gives $\Gamma>0$. Testing this equation by a squared
+compact test divided by $\Gamma$ gives the form inequality
+$-\Delta_{\R^6}\ge U_0(x)+U_0(y)$. Using the same function in the
+two tensor factors gives $-\Delta_{\R^3}\ge U_0$. Hence
+\[
+ \int_{B_R}U_0\le CR,\qquad \int_{B_R}T\le CR
+ \quad(R\ge1).
+\]
+The first follows by a cutoff on $B_{2R}$ and the second by the
+diagonal equation.
+
+For clarity, these bounds give a \emph{uniform} positive lower bound
+on $\Gamma$. In a cube of side $R$ the mass of $q$ is at least
+$R^3-CR$. Subdivide it into a fixed number $m^3$ of cubes of side
+$R/m$. By the Hilbert-space Poincar\'e inequality the total squared
+distance to the subcube averages is at most $CR^3/m^2$. For large
+fixed $m$ it follows that the mean of $\Gamma$ over the product
+of the original cube with itself is bounded below by $1/(2m^3)$
+for $R$ large, using nonnegativity of all cross terms. Every large
+six-dimensional ball about a given point contains such a product of
+side a fixed fraction of its radius. The mean-value inequality for
+superharmonic functions gives $\inf\Gamma>0$.
+
+Green's formula at the origin of $\R^6$, followed by increasing the
+ball radius, now gives
+\[
+ \int_{\R^6}\frac{U_0(x)+U_0(y)}{(|x|^2+|y|^2)^2}\dd x\dd y<\infty,
+ \qquad \int_{\R^3}\frac{U_0(x)}{|x|}\dd x<\infty .
+\]
+Consequently $\int_{B_R}U_0=o(R)$. Testing the equation for
+$\Delta(q-1)$ with the cutoff as before gives
+$\int_{B_R}T=o(R)$. Poincar\'e on the whole cube then shows that the
+mean of $\Gamma$ over the cube product tends to one. Since
+$0\le\Gamma\le1$, the same holds on every expanding six-dimensional
+ball about a fixed point. Superharmonicity forces $\Gamma=1$.
+This contradicts the separated statistic and proves \eqref{eq:conc}.
+Translation invariance and uniform integrability give $\alpha\to1$.
+For Schwartz tests one truncates to a fixed number of cells, using
+\eqref{eq:count-tail} at unit scale to bound the absolute tails by any
+fixed tolerance except with superpolynomially small probability. A
+finite net on the compact part proves the uniform assertion.
+\end{proof}
+
+\subsection{Regularity in one marked coordinate}
+\begin{lem}\label{lem:tags}
+Fix $m$. If $\phi_L$ is a translate of a mean-zero Schwartz kernel rescaled to
+frequency $L\ge2$ with $L^1$ normalization, then
+\begin{equation}\label{eq:high-tag}
+ \left|\int\phi_L(x)p_m(x,Y)\dd x\right|
+       \le C_m(L^{-1/2}+\eps L).
+\end{equation}
+Uniform Schwartz bounds on the rescaled kernels suffice.
+\end{lem}
+\begin{proof}
+Here is a modulus estimate in the first position. For
+$d=\dist(x,x')\le1$,
+\begin{align}
+ |p_m(x,Y)-p_m(x',Y)|
+ \le C_m\left(\sqrt d+
+ \sum_{y\in Y}\left[\frac{\eps}{\eps+\dist(x,y)}
+                  +\frac{\eps}{\eps+\dist(x',y)}\right]\right).
+ \label{eq:mod}
+\end{align}
+To prove this, use the equation for the unweighted $u_m$. In its
+semigroup retain the marked Laplacians, the nonnegative interactions
+within $Y$, and $\cK_{N-m}$. Treat the marked pairs containing $x$
+and all spectator interactions incident to any mark as sources.
+The shift $-gm$ gives a harmless factor $e^{gmt}$ for $0<t\le1$.
+The homogeneous part varies by at most $C_m d/\sqrt t$ in vector
+norm, since the $x$ heat kernel is free. For the pairs $(x,y)$
+the time-integrated free heat bound is at most
+$C_m\eps/(\eps+\dist(x,y))$ at either endpoint. This follows from
+the Newton kernel bound for the time integral of the Gaussian and
+the support and size of $v_\eps$.
+
+For the remaining source $J u_m$ let $P_\tau$ be the heat operator
+in all marked variables, with or without the retained marked potentials.
+We have
+\[
+ \sup_X\|P_\tau(Ju_m)(X)\|^2
+ \le C_m(1+\eps\tau^{-3/2}),\qquad 0<\tau\le1 .
+\]
+Indeed the retained marked kernel is dominated by the free one.
+In the squared norm, two different spectator indices cost at most
+$C_m\eps^{-2}(\int v_\eps)^2$ by Cauchy--Schwarz on the remaining
+slices using $p_{m+2}$. For one common spectator, fix the two
+incident mark indices $a,b$ (possibly equal). The $p_{m+1}$ bound
+after Cauchy--Schwarz gives at most
+\[
+ C_m\eps^{-1}\int (g_\tau*v_\eps)(x_a-z)
+                         (g_\tau*v_\eps)(x_b-z)\dd z
+ \le C_m\eps^{-1}\tau^{-3/2}\left(\int v_\eps\right)^2,
+\]
+where $g_\tau$ is the one-particle periodic heat kernel. This
+uses two independent heat integrations before the remaining
+spectator position $z$ is integrated. The factors $\eps^{-1}$
+and $\eps^{-2}$ arise from marking one or two additional particles
+in \eqref{eq:pm}. The spectator semigroup is contractive and can be
+applied after this estimate. Integrating up to $t$ costs
+$C_m(t+\sqrt\eps\,t^{1/4})$. With $t=d$ this proves \eqref{eq:mod},
+as follows. For $d\ge\eps^2$
+we have $\sqrt\eps\,d^{1/4}\le\sqrt d$. On $d<\eps^2$ retain
+$t=d$ and use the unsmoothed source bound $C_m/\eps$ (from
+$\eps^{-1}\int v_\eps^2=O(\eps^{-2})$), giving $C_m d/\eps\le C_m\sqrt d$.
+
+To use a mean-zero kernel, subtract
+an independent smooth average at the same scale and apply
+\eqref{eq:mod} inside the double integral. The average of every
+contact term is at most $C\eps L$. Tails beyond distance one are
+bounded by Schwartz decay. This proves \eqref{eq:high-tag}.
+\end{proof}
